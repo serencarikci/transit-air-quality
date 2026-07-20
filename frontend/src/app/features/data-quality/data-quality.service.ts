@@ -19,7 +19,6 @@ export class DataQualityService {
     return withMockFallback(this.analyticsService.getMissingData(), mockMissingIntervals);
   }
 
-  /** Errors from the most recent import, used to populate the "import errors" table. */
   getRecentImportErrors(): Observable<readonly ImportErrorResponse[]> {
     const [latest] = mockImports();
     return withMockFallback(this.importsService.getImportErrors(latest.importId), mockImportErrors);

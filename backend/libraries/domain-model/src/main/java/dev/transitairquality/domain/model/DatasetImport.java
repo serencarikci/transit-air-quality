@@ -27,7 +27,7 @@ public final class DatasetImport {
     private DatasetImport(Builder builder) {
         Objects.requireNonNull(builder.importId, "importId");
         Objects.requireNonNull(builder.importType, "importType");
-        if (builder.importId.isBlank()) {
+        if (builder.importId.trim().isEmpty()) {
             throw new IllegalArgumentException("importId must not be blank");
         }
         this.id = builder.id != null ? builder.id : UUID.randomUUID();

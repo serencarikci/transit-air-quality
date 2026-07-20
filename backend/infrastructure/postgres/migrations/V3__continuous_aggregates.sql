@@ -1,8 +1,4 @@
--- =============================================================================
--- V3__continuous_aggregates.sql
--- Continuous aggregates for analytics API bucket queries.
--- Retention / compression policies are applied only in production (V4 optional).
--- =============================================================================
+
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS sensor_measurements_1m
 WITH (timescaledb.continuous) AS
@@ -55,7 +51,6 @@ WHERE quality_status IN ('VALID', 'SUSPECT')
 GROUP BY bucket, vehicle_id, sensor_id, metric
 WITH NO DATA;
 
--- Vehicle-level air quality rollup (CO2 / PM focused)
 CREATE MATERIALIZED VIEW IF NOT EXISTS vehicle_air_quality_5m
 WITH (timescaledb.continuous) AS
 SELECT
@@ -83,7 +78,6 @@ FROM passenger_observations
 GROUP BY bucket, vehicle_id
 WITH NO DATA;
 
--- Refresh policies (development-friendly intervals)
 SELECT add_continuous_aggregate_policy(
     'sensor_measurements_1m',
     start_offset => INTERVAL '1 hour',

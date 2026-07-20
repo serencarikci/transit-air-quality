@@ -7,13 +7,17 @@
   <parent>
     <groupId>dev.transitairquality</groupId>
     <artifactId>transit-air-quality</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
-    <relativePath>../pom.xml</relativePath>
+    <version>1.0</version>
+    <relativePath>../../pom.xml</relativePath>
   </parent>
 
   <artifactId>domain-model</artifactId>
   <name>TransitAirQuality Domain Model</name>
   <description>Pure Java domain entities, enums, and value objects</description>
+
+  <build>
+    <finalName>${project.artifactId}</finalName>
+  </build>
 
   <dependencies>
     <dependency>

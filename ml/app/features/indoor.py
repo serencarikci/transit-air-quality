@@ -26,7 +26,6 @@ _RAW_RENAME = {
 
 _RAW_REQUIRED = ["date_time", "co2", "gas_resistance", "humidity", "pressure", "temperature"]
 
-
 def build_indoor_feature_frame(raw: pd.DataFrame) -> pd.DataFrame:
     """Normalize Colab indoor CSV columns into the model feature contract."""
     missing = [c for c in _RAW_REQUIRED if c not in raw.columns]
@@ -41,7 +40,6 @@ def build_indoor_feature_frame(raw: pd.DataFrame) -> pd.DataFrame:
     if "airQuality" in df.columns:
         df["airQuality"] = df["airQuality"].astype(float)
     return df.sort_values("date_time").reset_index(drop=True)
-
 
 def generate_indoor_synthetic_dataset(
     *,
@@ -64,7 +62,7 @@ def generate_indoor_synthetic_dataset(
     temperature = 28 + 6 * load + rng.normal(0, 1.5, n_rows)
     pressure = 909 + rng.normal(0, 3, n_rows)
     gas_resistance = 530_000 - 40_000 * load + rng.normal(0, 15_000, n_rows)
-    # Higher air_quality is better in the Colab notebooks (~60–100).
+
     air_quality = np.clip(
         100 - 0.02 * (co2 - 400) - 0.05 * np.maximum(0, humidity - 40) + rng.normal(0, 1.5, n_rows),
         60,

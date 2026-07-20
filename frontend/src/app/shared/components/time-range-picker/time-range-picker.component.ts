@@ -15,7 +15,6 @@ export interface TimeRangeSelection {
 
 const BUCKETS: readonly TimeBucket[] = ['1m', '5m', '15m', '1h', '1d'];
 
-/** Reusable from/to/bucket picker used by vehicle detail, air-quality, occupancy, etc. */
 @Component({
   selector: 'app-time-range-picker',
   standalone: true,

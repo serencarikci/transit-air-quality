@@ -37,11 +37,9 @@ FEATURE_COLUMNS: list[str] = [
 
 TARGET_COLUMN = "target"
 
-# Synthetic data is generated on a fixed 1-minute cadence per vehicle, so a
-# "15 minutes ahead" target is simply a 15-row forward shift within a vehicle.
 FUTURE_WINDOW_ROWS = 15
 
-_ENCODING_MODULUS = 9_973  # small prime keeps hashed ids compact and deterministic
+_ENCODING_MODULUS = 9_973
 
 _RAW_COLUMN_RENAME = {
     "co2": "currentCO2",
@@ -66,7 +64,6 @@ _RAW_REQUIRED_COLUMNS = [
 
 _DEFAULT_BASE_TIME = pd.Timestamp("2024-01-01T00:00:00Z")
 
-
 def encode_categorical(value: str | None) -> int:
     """Deterministically hash a categorical id into a bounded integer.
 
@@ -80,7 +77,6 @@ def encode_categorical(value: str | None) -> int:
     digest = hashlib.sha256(str(value).encode("utf-8")).hexdigest()
     return int(digest, 16) % _ENCODING_MODULUS
 
-
 def _time_features(timestamps: pd.Series) -> pd.DataFrame:
     ts = pd.to_datetime(timestamps, utc=True)
     return pd.DataFrame(
@@ -89,7 +85,6 @@ def _time_features(timestamps: pd.Series) -> pd.DataFrame:
             "dayOfWeek": ts.dt.dayofweek.astype(float).to_numpy(),
         }
     )
-
 
 def _add_rolling_co2_stats(
     df: pd.DataFrame,
@@ -116,7 +111,6 @@ def _add_rolling_co2_stats(
     df["rollingCO2Std5m"] = stds
     return df
 
-
 def _add_time_since_last_measurement(
     df: pd.DataFrame, *, time_col: str = "eventTime", group_col: str = "vehicleId"
 ) -> pd.DataFrame:
@@ -125,12 +119,10 @@ def _add_time_since_last_measurement(
     df["timeSinceLastMeasurement"] = diffs.fillna(0.0)
     return df
 
-
 def _add_previous_stop_occupancy(df: pd.DataFrame, *, group_col: str = "vehicleId") -> pd.DataFrame:
     previous = df.groupby(group_col)["currentOccupancy"].shift(1)
     df["previousStopOccupancy"] = previous.fillna(df["currentOccupancy"])
     return df
-
 
 def build_feature_frame(raw: pd.DataFrame) -> pd.DataFrame:
     """Transform raw per-measurement rows into the model-ready feature contract.
@@ -175,7 +167,6 @@ def build_feature_frame(raw: pd.DataFrame) -> pd.DataFrame:
 
     return df.sort_values("eventTime").reset_index(drop=True)
 
-
 def _future_mean(series: pd.Series, window: int) -> pd.Series:
     """Mean of the *next* `window` values, excluding the current row.
 
@@ -186,7 +177,6 @@ def _future_mean(series: pd.Series, window: int) -> pd.Series:
     reversed_series = series.iloc[::-1]
     future = reversed_series.shift(1).rolling(window, min_periods=1).mean()
     return future.iloc[::-1]
-
 
 def build_targets(df: pd.DataFrame, prediction_type: PredictionType) -> pd.Series:
     """Construct the supervised target strictly from *future* rows per vehicle.
@@ -214,11 +204,10 @@ def build_targets(df: pd.DataFrame, prediction_type: PredictionType) -> pd.Serie
             lambda s: _future_mean(s, FUTURE_WINDOW_ROWS)
         )
         target = future_index.clip(lower=0.0, upper=100.0)
-    else:  # pragma: no cover - defensive, all enum members handled above
+    else:
         raise ValueError(f"Unsupported prediction type: {prediction_type}")
 
     return target.reindex(df.index)
-
 
 def time_based_split(
     df: pd.DataFrame, *, time_col: str = "eventTime", test_size: float = 0.2
@@ -238,7 +227,6 @@ def time_based_split(
     train = ordered.iloc[:cutoff].reset_index(drop=True)
     test = ordered.iloc[cutoff:].reset_index(drop=True)
     return train, test
-
 
 def generate_synthetic_dataset(
     prediction_type: PredictionType,

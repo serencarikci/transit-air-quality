@@ -1,0 +1,112 @@
+server:
+  port: ${APP_PORT:8080}
+
+spring:
+  application:
+    name: transit-air-quality
+  profiles:
+    default: local
+  servlet:
+    multipart:
+      max-file-size: ${IMPORT_MAX_FILE_SIZE_MB:50}MB
+      max-request-size: ${IMPORT_MAX_FILE_SIZE_MB:50}MB
+  datasource:
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5432/transitairquality}
+    username: ${POSTGRES_USER:transitairquality}
+    password: ${POSTGRES_PASSWORD:transitairquality_dev_change_me}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 4
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_URL:http://localhost:8081}/realms/${KEYCLOAK_REALM:transitairquality}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+transitairquality:
+  import:
+    max-file-size-bytes: ${IMPORT_MAX_FILE_SIZE_BYTES:52428800}
+    batch-size: ${IMPORT_BATCH_SIZE:500}
+    delimiter: ','
+    continue-on-error-default: true
+    anonymization-salt: ${ANONYMIZATION_SALT:local-dev-salt-change-me}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  ml-service:
+    base-url: ${ML_SERVICE_URL:http://localhost:8090}
+    connect-timeout-ms: ${ML_SERVICE_CONNECT_TIMEOUT_MS:5000}
+    read-timeout-ms: ${ML_SERVICE_READ_TIMEOUT_MS:10000}
+  risk-score:
+    co2-weight: ${RISK_SCORE_CO2_WEIGHT:0.40}
+    pm25-weight: ${RISK_SCORE_PM25_WEIGHT:0.25}
+    pm10-weight: ${RISK_SCORE_PM10_WEIGHT:0.15}
+    voc-weight: ${RISK_SCORE_VOC_WEIGHT:0.10}
+    occupancy-weight: ${RISK_SCORE_OCCUPANCY_WEIGHT:0.10}
+    availability-weight: ${RISK_SCORE_AVAILABILITY_WEIGHT:0.40}
+    freshness-weight: ${RISK_SCORE_FRESHNESS_WEIGHT:0.30}
+    validity-weight: ${RISK_SCORE_VALIDITY_WEIGHT:0.20}
+    stability-weight: ${RISK_SCORE_STABILITY_WEIGHT:0.10}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+resilience4j:
+  retry:
+    instances:
+      kafkaPublish:
+        max-attempts: 3
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - java.lang.IllegalStateException
+          - org.apache.kafka.common.errors.TimeoutException
+  circuitbreaker:
+    instances:
+      kafkaPublish:
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 5
+      mlService:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true

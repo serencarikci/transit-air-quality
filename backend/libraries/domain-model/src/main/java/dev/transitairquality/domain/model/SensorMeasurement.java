@@ -32,7 +32,7 @@ public final class SensorMeasurement {
     private final Map<String, String> metadata;
 
     private SensorMeasurement(Builder builder) {
-        if (builder.sensorId == null || builder.sensorId.isBlank()) {
+        if (builder.sensorId == null || builder.sensorId.trim().isEmpty()) {
             throw new IllegalArgumentException("sensorId must not be blank");
         }
         Objects.requireNonNull(builder.eventId, "eventId");

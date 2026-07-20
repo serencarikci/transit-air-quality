@@ -1,7 +1,6 @@
 package dev.transitairquality.domain.model;
 
 import java.time.Instant;
-import java.util.Objects;
 import java.util.UUID;
 
 public final class Vehicle {
@@ -14,7 +13,7 @@ public final class Vehicle {
     private final Instant registeredAt;
 
     private Vehicle(Builder builder) {
-        if (builder.vehicleId == null || builder.vehicleId.isBlank()) {
+        if (builder.vehicleId == null || builder.vehicleId.trim().isEmpty()) {
             throw new IllegalArgumentException("vehicleId must not be blank");
         }
         this.id = builder.id != null ? builder.id : UUID.randomUUID();

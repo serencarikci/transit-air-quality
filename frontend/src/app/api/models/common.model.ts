@@ -1,8 +1,4 @@
-/**
- * Shared enum-like string unions mirrored from the Java domain model
- * (`libraries/domain-model`). Kept as string unions (not TS enums) so they
- * serialize/deserialize identically to the JSON produced by Jackson.
- */
+
 
 export type MetricType =
   | 'CO2'
@@ -50,16 +46,8 @@ export type PredictionType =
   | 'AIR_QUALITY_RISK'
   | 'SENSOR_ANOMALY';
 
-/** Aggregation bucket accepted by `/vehicles/{id}/measurements?bucket=`. */
 export type TimeBucket = '1m' | '5m' | '15m' | '1h' | '1d';
 
-/**
- * Analytics-api has not published pagination conventions yet (see
- * docs/api/README.md). This wrapper matches the documented intent
- * ("all list endpoints support pagination, sorting and filtering") and is
- * used defensively: `ApiListResponse.of()` normalizes both a bare array
- * response and a wrapped-page response into the same shape.
- */
 export interface PageResponse<T> {
   readonly content: readonly T[];
   readonly totalElements: number;
@@ -74,7 +62,6 @@ export interface ListQueryParams {
   readonly sort?: string;
 }
 
-/** RFC 7807 Problem Details, as produced by `ProblemDetailsAdvice`. */
 export interface ProblemDetail {
   readonly type?: string;
   readonly title: string;

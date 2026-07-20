@@ -1,8 +1,5 @@
 package dev.transitairquality.events;
 
-/**
- * Kafka topic names and partition-key guidance for TransitAirQuality.
- */
 public final class TopicNames {
 
     public static final String TELEMETRY_RAW_V1 = "transit.telemetry.raw.v1";

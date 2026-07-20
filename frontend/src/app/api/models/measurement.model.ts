@@ -13,7 +13,6 @@ export interface Measurement {
   readonly longitude?: number;
 }
 
-/** One point of a bucketed continuous aggregate, as returned by `/measurements?bucket=`. */
 export interface MeasurementBucket {
   readonly bucket: string;
   readonly metric: MetricType;

@@ -1,8 +1,4 @@
--- =============================================================================
--- V5__import_id_and_alert_id.sql
--- Aligns import/alert identifiers with domain model (importId, alertId).
--- Safe to run after V1–V4. Uses IF NOT EXISTS patterns where possible.
--- =============================================================================
+
 
 ALTER TABLE dataset_imports
     ADD COLUMN IF NOT EXISTS import_id TEXT;

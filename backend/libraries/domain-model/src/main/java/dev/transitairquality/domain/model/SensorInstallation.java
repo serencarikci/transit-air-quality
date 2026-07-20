@@ -17,10 +17,10 @@ public final class SensorInstallation {
         Objects.requireNonNull(builder.sensorId, "sensorId");
         Objects.requireNonNull(builder.vehicleId, "vehicleId");
         Objects.requireNonNull(builder.installedAt, "installedAt");
-        if (builder.sensorId.isBlank()) {
+        if (builder.sensorId.trim().isEmpty()) {
             throw new IllegalArgumentException("sensorId must not be blank");
         }
-        if (builder.vehicleId.isBlank()) {
+        if (builder.vehicleId.trim().isEmpty()) {
             throw new IllegalArgumentException("vehicleId must not be blank");
         }
         this.id = builder.id != null ? builder.id : UUID.randomUUID();

@@ -26,28 +26,24 @@ _RISK_THRESHOLDS: tuple[tuple[float, str], ...] = (
     (float("inf"), "HIGH"),
 )
 
-
 class InvalidPredictionRequestError(Exception):
     """Raised when the request body does not satisfy the model's feature contract."""
 
-
 class ModelNotPredictableError(Exception):
     """Raised when a model exists but is not in a servable state (e.g. FAILED)."""
-
 
 def _risk_label(score: float) -> str:
     for threshold, label in _RISK_THRESHOLDS:
         if score <= threshold:
             return label
-    return "HIGH"  # pragma: no cover - unreachable, last threshold is inf
-
+    return "HIGH"
 
 class PredictionService:
     def __init__(self, *, registry: ModelRegistry):
         self._registry = registry
 
     def predict(self, model_id: str, request: PredictRequest) -> PredictionResponse:
-        summary = self._registry.get(model_id)  # raises ModelNotFoundError if missing
+        summary = self._registry.get(model_id)
 
         if summary.status not in _SERVABLE_STATUSES:
             raise ModelNotPredictableError(

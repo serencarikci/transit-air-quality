@@ -35,7 +35,7 @@ import { FleetService } from '../fleet.service';
   styleUrl: './vehicle-detail.component.scss',
 })
 export class VehicleDetailComponent {
-  /** Bound automatically from the `:vehicleId` route param (withComponentInputBinding). */
+
   readonly vehicleId = input<string>('');
 
   private readonly fleetService = inject(FleetService);
@@ -79,8 +79,6 @@ export class VehicleDetailComponent {
     Array.from(new Set(this.heatmapCells().map((cell) => cell.y))).sort(),
   );
 
-  // `vehicleId` is populated by the router via `withComponentInputBinding` from
-  // the `:vehicleId` route param; react to it here since it's a signal input.
   private readonly loadOnVehicleChange = effect(() => {
     const id = this.vehicleId();
     if (id) {

@@ -9,7 +9,6 @@ from app.features import indoor
 from app.ml.algorithms import aqi_range, build_estimator
 from app.models.schemas import Algorithm
 
-
 def test_aqi_range_matches_colab_thresholds() -> None:
     assert aqi_range(99.0) == "GOOD"
     assert aqi_range(98.0) == "GOOD"
@@ -18,14 +17,12 @@ def test_aqi_range_matches_colab_thresholds() -> None:
     assert aqi_range(80.0) == "UNHEALTHY"
     assert aqi_range(50.0) == "HAZARDOUS"
 
-
 def test_indoor_feature_frame_columns() -> None:
     raw = indoor.generate_indoor_synthetic_dataset(n_rows=100, random_seed=7)
     features = indoor.build_indoor_feature_frame(raw)
     for column in indoor.INDOOR_FEATURE_COLUMNS:
         assert column in features.columns
     assert "airQuality" in features.columns
-
 
 def test_decision_tree_and_isolation_forest_defaults() -> None:
     assert build_estimator(Algorithm.DECISION_TREE, random_seed=42).__class__.__name__ == (
@@ -34,7 +31,6 @@ def test_decision_tree_and_isolation_forest_defaults() -> None:
     params = build_estimator(Algorithm.ISOLATION_FOREST, random_seed=42).get_params()
     assert params["contamination"] == 0.2
     assert params["n_estimators"] == 100
-
 
 def test_analysis_helpers() -> None:
     frame = pd.DataFrame({"a": [10.0, 20.0, 30.0], "b": [1.0, 1.0, 1.0]})

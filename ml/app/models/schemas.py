@@ -14,15 +14,13 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-
 class PredictionType(str, Enum):
     NEXT_15_MINUTE_CO2 = "NEXT_15_MINUTE_CO2"
     NEXT_STOP_OCCUPANCY = "NEXT_STOP_OCCUPANCY"
     AIR_QUALITY_RISK = "AIR_QUALITY_RISK"
     SENSOR_ANOMALY = "SENSOR_ANOMALY"
-    # Colab AirQualityPredictionModel: predict indoor air_quality from IoT metrics
-    INDOOR_AIR_QUALITY = "INDOOR_AIR_QUALITY"
 
+    INDOOR_AIR_QUALITY = "INDOOR_AIR_QUALITY"
 
 class Algorithm(str, Enum):
     LINEAR_REGRESSION = "LINEAR_REGRESSION"
@@ -31,7 +29,6 @@ class Algorithm(str, Enum):
     HIST_GRADIENT_BOOSTING = "HIST_GRADIENT_BOOSTING"
     ISOLATION_FOREST = "ISOLATION_FOREST"
 
-
 class ModelStatus(str, Enum):
     TRAINING = "TRAINING"
     TRAINED = "TRAINED"
@@ -39,25 +36,21 @@ class ModelStatus(str, Enum):
     RETIRED = "RETIRED"
     FAILED = "FAILED"
 
-
 class TrainingJobStatus(str, Enum):
     PENDING = "PENDING"
     RUNNING = "RUNNING"
     COMPLETED = "COMPLETED"
     FAILED = "FAILED"
 
-
 class CamelModel(BaseModel):
     """Base model that accepts and emits camelCase field names."""
 
     model_config = ConfigDict(populate_by_name=True)
 
-
 class HealthResponse(CamelModel):
     status: Literal["UP"] = "UP"
     service: str
     version: str
-
 
 class ModelMetrics(CamelModel):
     """Regression evaluation metrics. `mape` is omitted when any true value is zero."""
@@ -67,7 +60,6 @@ class ModelMetrics(CamelModel):
     r2: float
     mape: float | None = None
 
-
 class TrainingJobRequest(CamelModel):
     prediction_type: PredictionType = Field(alias="predictionType")
     algorithm: Algorithm | None = Field(default=None, alias="algorithm")
@@ -76,7 +68,6 @@ class TrainingJobRequest(CamelModel):
     test_size: float = Field(default=0.2, gt=0.0, lt=0.5, alias="testSize")
     random_seed: int | None = Field(default=None, alias="randomSeed")
     hyperparameters: dict[str, Any] = Field(default_factory=dict, alias="hyperparameters")
-
 
 class TrainingJobResponse(CamelModel):
     id: str
@@ -90,7 +81,6 @@ class TrainingJobResponse(CamelModel):
     completed_at: datetime | None = Field(default=None, alias="completedAt")
     metrics: ModelMetrics | None = None
     error_message: str | None = Field(default=None, alias="errorMessage")
-
 
 class ModelSummary(CamelModel):
     """Model version metadata, mirroring the `model_versions` table schema."""
@@ -109,15 +99,12 @@ class ModelSummary(CamelModel):
     artifact_path: str | None = Field(default=None, alias="artifactPath")
     git_commit: str | None = Field(default=None, alias="gitCommit")
 
-
 class ModelListResponse(CamelModel):
     models: list[ModelSummary]
-
 
 class PredictRequest(CamelModel):
     features: dict[str, float]
     vehicle_id: str | None = Field(default=None, alias="vehicleId")
-
 
 class PredictionResponse(CamelModel):
     prediction_id: str = Field(alias="predictionId")

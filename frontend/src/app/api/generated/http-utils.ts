@@ -3,7 +3,6 @@ import { Observable, map } from 'rxjs';
 
 type ListBody<T> = readonly T[] | T[] | { readonly content: readonly T[] };
 
-/** Builds HttpParams from a plain object, skipping undefined/null/empty values. */
 export function toParams(query?: Record<string, string | number | boolean | undefined | null>): HttpParams {
   let params = new HttpParams();
   if (!query) {
@@ -18,10 +17,6 @@ export function toParams(query?: Record<string, string | number | boolean | unde
   return params;
 }
 
-/**
- * Analytics-api may return either a bare array or a page wrapper.
- * Normalize both shapes to a readonly array for list UIs.
- */
 export function unwrapList<T>(source: Observable<ListBody<T>>): Observable<readonly T[]> {
   return source.pipe(
     map((body) => ('content' in body ? body.content : body)),

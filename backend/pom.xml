@@ -6,37 +6,35 @@
 
   <groupId>dev.transitairquality</groupId>
   <artifactId>transit-air-quality</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>1.0</version>
   <packaging>pom</packaging>
 
   <name>Transit Air Quality</name>
-  <description>Transit Air Quality monorepo parent POM</description>
+  <description>Transit Air Quality parent POM: unified WebLogic WAR (app) + Flink job</description>
 
   <modules>
     <module>libraries/domain-model</module>
     <module>libraries/event-contracts</module>
     <module>libraries/test-fixtures</module>
-    <module>ingestion-service</module>
+    <module>app</module>
     <module>stream-processing-job</module>
-    <!-- analytics-api: temporarily built standalone until interface sync completes
-    <module>analytics-api</module>
-    -->
   </modules>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>21</maven.compiler.release>
-    <spring-boot.version>4.1.0</spring-boot.version>
-    <kafka.version>4.3.1</kafka.version>
-    <flink.version>2.2.1</flink.version>
-    <flink.kafka.connector.version>5.0.0-2.2</flink.kafka.connector.version>
-    <mapstruct.version>1.6.3</mapstruct.version>
-    <archunit.version>1.4.0</archunit.version>
-    <springdoc.version>2.8.6</springdoc.version>
-    <resilience4j.version>2.3.0</resilience4j.version>
-    <junit.version>5.11.4</junit.version>
-    <assertj.version>3.27.3</assertj.version>
-    <commons-csv.version>1.12.0</commons-csv.version>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+    <spring-boot.version>2.7.18</spring-boot.version>
+    <kafka.version>3.6.2</kafka.version>
+    <flink.version>1.15.4</flink.version>
+    <flink.kafka.connector.version>1.15.4</flink.kafka.connector.version>
+    <mapstruct.version>1.5.5.Final</mapstruct.version>
+    <archunit.version>1.2.1</archunit.version>
+    <springdoc.version>1.7.0</springdoc.version>
+    <resilience4j.version>1.7.1</resilience4j.version>
+    <junit.version>5.9.3</junit.version>
+    <assertj.version>3.24.2</assertj.version>
+    <commons-csv.version>1.10.0</commons-csv.version>
   </properties>
 
   <dependencyManagement>
@@ -80,12 +78,12 @@
       </dependency>
       <dependency>
         <groupId>org.springdoc</groupId>
-        <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        <artifactId>springdoc-openapi-ui</artifactId>
         <version>${springdoc.version}</version>
       </dependency>
       <dependency>
         <groupId>io.github.resilience4j</groupId>
-        <artifactId>resilience4j-spring-boot3</artifactId>
+        <artifactId>resilience4j-spring-boot2</artifactId>
         <version>${resilience4j.version}</version>
       </dependency>
       <dependency>
@@ -137,16 +135,17 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-compiler-plugin</artifactId>
-          <version>3.13.0</version>
+          <version>3.11.0</version>
           <configuration>
-            <release>${maven.compiler.release}</release>
+            <source>${maven.compiler.source}</source>
+            <target>${maven.compiler.target}</target>
             <parameters>true</parameters>
           </configuration>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.5.2</version>
+          <version>3.1.2</version>
           <configuration>
             <argLine>-Duser.timezone=UTC</argLine>
           </configuration>
@@ -155,6 +154,11 @@
           <groupId>org.springframework.boot</groupId>
           <artifactId>spring-boot-maven-plugin</artifactId>
           <version>${spring-boot.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-war-plugin</artifactId>
+          <version>3.4.0</version>
         </plugin>
       </plugins>
     </pluginManagement>

@@ -17,7 +17,7 @@ public final class Trip {
 
     private Trip(Builder builder) {
         Objects.requireNonNull(builder.tripId, "tripId");
-        if (builder.tripId.isBlank()) {
+        if (builder.tripId.trim().isEmpty()) {
             throw new IllegalArgumentException("tripId must not be blank");
         }
         this.id = builder.id != null ? builder.id : UUID.randomUUID();

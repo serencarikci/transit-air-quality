@@ -16,12 +16,12 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "8"
           cache: maven
       - name: Compile
-        run: mvn -B -f backend/pom.xml -pl libraries/domain-model,libraries/event-contracts,libraries/test-fixtures,ingestion-service -am -DskipTests compile
+        run: mvn -B -f backend/pom.xml -DskipTests compile
       - name: Unit & architecture tests
-        run: mvn -B -f backend/pom.xml -pl libraries/domain-model,libraries/event-contracts,libraries/test-fixtures,ingestion-service -am test
+        run: mvn -B -f backend/pom.xml test
       - name: Upload coverage
         if: always()
         uses: actions/upload-artifact@v4

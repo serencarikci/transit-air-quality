@@ -43,9 +43,9 @@ seed:
 	@find backend/datasets/samples -type f | sort
 
 import-sample:
-	@echo "POST sample CSV to ingestion-service (must be running on :8082)"
+	@echo "POST sample CSV to app (must be running on :8080)"
 	@curl -sf -F file=@backend/datasets/samples/telemetry/synthetic_iot_telemetry_metrics.csv \
-		http://localhost:8082/api/v1/imports/telemetry || echo "ingestion-service not reachable"
+		http://localhost:8080/api/v1/imports/telemetry || echo "app not reachable"
 
 e2e:
 	@echo "Playwright: cd frontend && npm run e2e"

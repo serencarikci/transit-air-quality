@@ -23,10 +23,8 @@ from sklearn.base import BaseEstimator
 from app.core.config import Settings
 from app.models.schemas import Algorithm, ModelMetrics, ModelStatus, ModelSummary, PredictionType
 
-
 class ModelNotFoundError(Exception):
     """Raised when a requested model id does not exist in the registry."""
-
 
 @dataclass(frozen=True)
 class ModelArtifact:
@@ -36,7 +34,6 @@ class ModelArtifact:
     feature_list: list[str]
     prediction_type: PredictionType
     algorithm: Algorithm
-
 
 class ModelRegistry:
     """Registers, lists, activates, and reloads trained model versions.

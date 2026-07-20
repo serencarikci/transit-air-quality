@@ -16,7 +16,6 @@ from app.services.prediction import PredictionService
 from app.services.registry import ModelRegistry
 from app.services.training import TrainingService
 
-
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Build a fully wired FastAPI app.
 
@@ -42,6 +41,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.prediction_service = prediction_service
     application.include_router(router)
     return application
-
 
 app = create_app()

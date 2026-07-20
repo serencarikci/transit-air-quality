@@ -34,27 +34,21 @@ from app.services.training import TrainingJobNotFoundError, TrainingService
 
 router = APIRouter()
 
-
 def get_settings_dep(request: Request) -> Settings:
-    return request.app.state.settings  # type: ignore[no-any-return]
-
+    return request.app.state.settings
 
 def get_registry(request: Request) -> ModelRegistry:
-    return request.app.state.registry  # type: ignore[no-any-return]
-
+    return request.app.state.registry
 
 def get_training_service(request: Request) -> TrainingService:
-    return request.app.state.training_service  # type: ignore[no-any-return]
-
+    return request.app.state.training_service
 
 def get_prediction_service(request: Request) -> PredictionService:
-    return request.app.state.prediction_service  # type: ignore[no-any-return]
-
+    return request.app.state.prediction_service
 
 @router.get("/health", response_model=HealthResponse, tags=["health"])
 def health(settings: Settings = Depends(get_settings_dep)) -> HealthResponse:
     return HealthResponse(service=settings.app_name, version=settings.app_version)
-
 
 @router.post(
     "/api/v1/training-jobs",
@@ -67,7 +61,6 @@ def create_training_job(
     service: TrainingService = Depends(get_training_service),
 ) -> TrainingJobResponse:
     return service.submit(payload)
-
 
 @router.get(
     "/api/v1/training-jobs/{job_id}",
@@ -85,14 +78,12 @@ def get_training_job(
             status_code=status.HTTP_404_NOT_FOUND, detail=f"Training job '{job_id}' not found"
         ) from exc
 
-
 @router.get("/api/v1/models", response_model=ModelListResponse, tags=["models"])
 def list_models(
     prediction_type: PredictionType | None = Query(default=None, alias="predictionType"),
     registry: ModelRegistry = Depends(get_registry),
 ) -> ModelListResponse:
     return ModelListResponse(models=registry.list_models(prediction_type))
-
 
 @router.post(
     "/api/v1/models/{model_id}/predict",
@@ -112,7 +103,6 @@ def predict(
         ) from exc
     except (InvalidPredictionRequestError, ModelNotPredictableError) as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
-
 
 @router.post(
     "/api/v1/models/{model_id}/activate",

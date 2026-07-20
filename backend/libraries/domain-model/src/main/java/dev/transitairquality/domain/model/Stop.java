@@ -14,7 +14,7 @@ public final class Stop {
     private final Instant createdAt;
 
     private Stop(Builder builder) {
-        if (builder.stopId == null || builder.stopId.isBlank()) {
+        if (builder.stopId == null || builder.stopId.trim().isEmpty()) {
             throw new IllegalArgumentException("stopId must not be blank");
         }
         this.id = builder.id != null ? builder.id : UUID.randomUUID();

@@ -7,15 +7,6 @@ export interface AuthUser {
   readonly roles: readonly string[];
 }
 
-/**
- * Minimal JWT-in-localStorage auth for the local demo. There is no real
- * login backend in Phase 5, so `loginAsDemoUser` mints a self-contained,
- * unsigned demo JWT good enough to unlock the route guard and to exercise
- * the auth interceptor. Swap `loginAsDemoUser` for a real OIDC/Keycloak
- * flow once the dashboard talks to a token endpoint (see
- * `ingestion-service` `SecurityConfig`, which expects Keycloak realm
- * `transitairquality`).
- */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly tokenSignal = signal<string | null>(this.readStoredToken());

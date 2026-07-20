@@ -15,7 +15,7 @@ public final class Sensor {
     private final Instant registeredAt;
 
     private Sensor(Builder builder) {
-        if (builder.sensorId == null || builder.sensorId.isBlank()) {
+        if (builder.sensorId == null || builder.sensorId.trim().isEmpty()) {
             throw new IllegalArgumentException("sensorId must not be blank");
         }
         this.id = builder.id != null ? builder.id : UUID.randomUUID();

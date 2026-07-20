@@ -13,10 +13,6 @@ export interface ChartSeries {
   readonly color?: string;
 }
 
-/**
- * Reusable time-series line chart used by CO2/PM2.5 series, occupancy
- * ratio, risk-score timeline, and measurement-density views.
- */
 @Component({
   selector: 'app-line-chart',
   standalone: true,

@@ -12,7 +12,6 @@ from app.ml import algorithms
 from app.models.schemas import Algorithm, ModelStatus, PredictionType
 from app.services.registry import ModelRegistry
 
-
 def test_registry_round_trips_estimator_predictions_via_joblib(tmp_path) -> None:
     settings = Settings(model_registry_dir=str(tmp_path / "registry"))
     registry = ModelRegistry(settings)
@@ -50,7 +49,6 @@ def test_registry_round_trips_estimator_predictions_via_joblib(tmp_path) -> None
     assert artifact.prediction_type == PredictionType.NEXT_15_MINUTE_CO2
     assert artifact.algorithm == Algorithm.LINEAR_REGRESSION
 
-
 def test_registry_persists_metadata_matching_model_versions_schema(tmp_path) -> None:
     settings = Settings(model_registry_dir=str(tmp_path / "registry"))
     registry = ModelRegistry(settings)
@@ -72,8 +70,6 @@ def test_registry_persists_metadata_matching_model_versions_schema(tmp_path) -> 
         training_completed_at=now,
     )
 
-    # A freshly constructed registry pointed at the same directory must see
-    # the same model -- metadata is persisted to disk, not just in memory.
     reloaded_registry = ModelRegistry(settings)
     fetched = reloaded_registry.get(summary.model_id)
 
@@ -86,7 +82,6 @@ def test_registry_persists_metadata_matching_model_versions_schema(tmp_path) -> 
     assert fetched.dataset_version == "synthetic-5-1"
     assert fetched.feature_list == builder.FEATURE_COLUMNS
     assert fetched.artifact_path is not None
-
 
 def test_activate_marks_previous_active_version_retired(tmp_path) -> None:
     settings = Settings(model_registry_dir=str(tmp_path / "registry"))

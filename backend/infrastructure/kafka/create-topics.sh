@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
-# Bootstrap TransitAirQuality Kafka topics (KRaft / Kafka 4.3.x).
+
 set -euo pipefail
 
 BOOTSTRAP="${KAFKA_BOOTSTRAP_SERVERS:-kafka:9092}"
 PARTITIONS="${KAFKA_TOPIC_PARTITIONS:-6}"
 RF="${KAFKA_TOPIC_REPLICATION_FACTOR:-1}"
+
+if [ -x /opt/bitnami/kafka/bin/kafka-topics.sh ]; then
+  TOPICS_SH=/opt/bitnami/kafka/bin/kafka-topics.sh
+elif [ -x /opt/kafka/bin/kafka-topics.sh ]; then
+  TOPICS_SH=/opt/kafka/bin/kafka-topics.sh
+else
+  TOPICS_SH=$(command -v kafka-topics.sh)
+fi
 
 topics=(
   "transit.telemetry.raw.v1"
@@ -25,7 +33,7 @@ topics=(
 echo "Creating topics on ${BOOTSTRAP} (partitions=${PARTITIONS}, rf=${RF})"
 
 for topic in "${topics[@]}"; do
-  /opt/kafka/bin/kafka-topics.sh \
+  "${TOPICS_SH}" \
     --bootstrap-server "${BOOTSTRAP}" \
     --create \
     --if-not-exists \
@@ -35,4 +43,4 @@ for topic in "${topics[@]}"; do
 done
 
 echo "Topic list:"
-/opt/kafka/bin/kafka-topics.sh --bootstrap-server "${BOOTSTRAP}" --list
+"${TOPICS_SH}" --bootstrap-server "${BOOTSTRAP}" --list

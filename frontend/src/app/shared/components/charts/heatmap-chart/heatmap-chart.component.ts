@@ -8,7 +8,6 @@ export interface HeatmapCell {
   readonly value: number;
 }
 
-/** Reusable X/Y heatmap used for the vehicle-detail missing-data grid (sensor x time bucket). */
 @Component({
   selector: 'app-heatmap-chart',
   standalone: true,

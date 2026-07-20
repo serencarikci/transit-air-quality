@@ -1,9 +1,5 @@
 import { ImportStatus } from './common.model';
 
-/**
- * Mirrors `ImportResponse` (ingestion-service
- * `adapter/in/web/dto/ImportResponse.java`) field-for-field.
- */
 export interface ImportResponse {
   readonly importId: string;
   readonly importType: string;
@@ -20,7 +16,6 @@ export interface ImportResponse {
   readonly checksumSha256: string;
 }
 
-/** Mirrors `ImportErrorResponse` field-for-field. */
 export interface ImportErrorResponse {
   readonly rowNumber: number;
   readonly field: string;

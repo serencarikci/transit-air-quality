@@ -1,5 +1,4 @@
-# TransitAirQuality full stack (Phase 7)
-# Usage: cp .env.example .env && docker compose up --build
+
 
 services:
   postgres-timescaledb:
@@ -22,34 +21,35 @@ services:
       start_period: 10s
 
   kafka:
-    image: apache/kafka:4.3.1
+    image: bitnami/kafka:3.6.2
     container_name: ts-kafka
     environment:
-      KAFKA_NODE_ID: 1
-      KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093,EXTERNAL://0.0.0.0:29092
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
-      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
-      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
-      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
-      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_CFG_NODE_ID: 0
+      KAFKA_CFG_PROCESS_ROLES: controller,broker
+      KAFKA_CFG_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:29092
+      KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: 0@kafka:9093
+      KAFKA_CFG_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CFG_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CFG_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_CFG_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_CFG_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_CFG_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE: "false"
+      ALLOW_PLAINTEXT_LISTENER: "yes"
     ports:
       - "9092:9092"
       - "29092:29092"
     healthcheck:
-      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      test: ["CMD-SHELL", "kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
       interval: 10s
       timeout: 10s
       retries: 20
-      start_period: 20s
+      start_period: 30s
 
   kafka-init:
-    image: apache/kafka:4.3.1
+    image: bitnami/kafka:3.6.2
     container_name: ts-kafka-init
     depends_on:
       kafka:
@@ -96,11 +96,11 @@ services:
       retries: 30
       start_period: 40s
 
-  ingestion-service:
+  app:
     build:
       context: .
-      dockerfile: backend/ingestion-service/Dockerfile
-    container_name: ts-ingestion
+      dockerfile: backend/app/Dockerfile
+    container_name: ts-app
     environment:
       SPRING_PROFILES_ACTIVE: local
       JDBC_URL: jdbc:postgresql://postgres-timescaledb:5432/${POSTGRES_DB:-transitairquality}
@@ -108,38 +108,15 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-transitairquality_dev_change_me}
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       ANONYMIZATION_SALT: ${ANONYMIZATION_SALT:-local-dev-salt-change-me}
+      ML_SERVICE_URL: http://ml-service:8090
+      KEYCLOAK_URL: http://keycloak:8080
     ports:
-      - "${INGESTION_SERVICE_PORT:-8082}:8082"
+      - "${APP_PORT:-8080}:8080"
     depends_on:
       postgres-timescaledb:
         condition: service_healthy
       kafka-init:
         condition: service_completed_successfully
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:8082/actuator/health || exit 1"]
-      interval: 15s
-      timeout: 5s
-      retries: 20
-      start_period: 60s
-
-  analytics-api:
-    build:
-      context: .
-      dockerfile: backend/analytics-api/Dockerfile
-    container_name: ts-analytics
-    environment:
-      SPRING_PROFILES_ACTIVE: local
-      JDBC_URL: jdbc:postgresql://postgres-timescaledb:5432/${POSTGRES_DB:-transitairquality}
-      POSTGRES_USER: ${POSTGRES_USER:-transitairquality}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-transitairquality_dev_change_me}
-      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-      ML_SERVICE_URL: http://ml-service:8090
-      KEYCLOAK_URL: http://keycloak:8080
-    ports:
-      - "${ANALYTICS_API_PORT:-8080}:8080"
-    depends_on:
-      postgres-timescaledb:
-        condition: service_healthy
       ml-service:
         condition: service_started
     healthcheck:
@@ -147,7 +124,7 @@ services:
       interval: 15s
       timeout: 5s
       retries: 20
-      start_period: 60s
+      start_period: 90s
 
   ml-service:
     build:
@@ -171,11 +148,11 @@ services:
     ports:
       - "${WEB_DASHBOARD_PORT:-4200}:80"
     depends_on:
-      analytics-api:
+      app:
         condition: service_started
 
   flink-jobmanager:
-    image: flink:1.20-java21
+    image: flink:1.15.4-java8
     container_name: ts-flink-jm
     command: jobmanager
     environment:
@@ -190,7 +167,7 @@ services:
       start_period: 30s
 
   flink-taskmanager:
-    image: flink:1.20-java21
+    image: flink:1.15.4-java8
     container_name: ts-flink-tm
     command: taskmanager
     environment:

@@ -1,5 +1,7 @@
 package dev.transitairquality.events;
 
+import java.util.HashMap;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import dev.transitairquality.events.envelope.EventEnvelope;
@@ -33,7 +35,7 @@ class EventEnvelopeContractTest {
                 null,
                 null,
                 "synthetic_telemetry.csv",
-                Map.of("inventory_id", "inv-1")
+                metadata("inventory_id", "inv-1")
         );
 
         EventEnvelope<SensorMeasurementReceivedV1> envelope = EventEnvelope.of(
@@ -66,7 +68,7 @@ class EventEnvelopeContractTest {
                 UUID.randomUUID(),
                 null,
                 "src",
-                Map.of()
+                java.util.Collections.<String, Object>emptyMap()
         )).isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -75,5 +77,11 @@ class EventEnvelopeContractTest {
         assertThat(TopicNames.TELEMETRY_RAW_V1).isEqualTo("transit.telemetry.raw.v1");
         assertThat(TopicNames.TELEMETRY_LATE_V1).isEqualTo("transit.telemetry.late.v1");
         assertThat(TopicNames.IMPORT_STATUS_V1).isEqualTo("transit.import.status.v1");
+    }
+
+    private static Map<String, Object> metadata(String key, Object value) {
+        Map<String, Object> map = new HashMap<String, Object>();
+        map.put(key, value);
+        return map;
     }
 }

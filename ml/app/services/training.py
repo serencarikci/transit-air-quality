@@ -27,10 +27,8 @@ from app.models.schemas import (
 )
 from app.services.registry import ModelRegistry
 
-
 class TrainingJobNotFoundError(Exception):
     """Raised when a requested training job id does not exist."""
-
 
 @dataclass
 class _JobRecord:
@@ -46,7 +44,6 @@ class _JobRecord:
     metrics: ModelMetrics | None = None
     error_message: str | None = None
 
-
 def _git_commit() -> str | None:
     try:
         result = subprocess.run(
@@ -59,7 +56,6 @@ def _git_commit() -> str | None:
     except OSError:
         return None
     return result.stdout.strip() or None
-
 
 class TrainingService:
     def __init__(self, *, settings: Settings, registry: ModelRegistry):

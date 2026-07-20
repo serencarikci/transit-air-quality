@@ -10,9 +10,6 @@ import dev.transitairquality.domain.model.SensorMeasurement;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-/**
- * Synthetic (anonymized) fixture factory for tests.
- */
 public final class SyntheticFixtures {
 
     public static final String SAMPLE_VEHICLE_ID = "27006";

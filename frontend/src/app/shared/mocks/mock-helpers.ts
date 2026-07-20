@@ -1,4 +1,4 @@
-/** Deterministic pseudo-random helper so mock series look reasonable without a real backend. */
+
 export function seededRandom(seed: number): () => number {
   let state = seed;
   return () => {

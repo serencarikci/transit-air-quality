@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import pandas as pd
 
-
 def min_max_normalize(df: pd.DataFrame) -> pd.DataFrame:
     """Scale each numeric column into [0, 1]; constant columns become 0.0."""
     result = df.copy()
@@ -19,13 +18,11 @@ def min_max_normalize(df: pd.DataFrame) -> pd.DataFrame:
         )
     return result
 
-
 def pearson_correlation_matrix(df: pd.DataFrame) -> pd.DataFrame:
     numeric = df.select_dtypes(include="number")
     if numeric.empty:
         raise ValueError("DataFrame has no numeric columns for correlation")
     return numeric.corr(method="pearson")
-
 
 def merge_on_datetime(
     left: pd.DataFrame,

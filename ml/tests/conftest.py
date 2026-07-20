@@ -10,7 +10,6 @@ from fastapi.testclient import TestClient
 from app.core.config import Settings
 from app.main import create_app
 
-
 @pytest.fixture
 def settings(tmp_path) -> Settings:
     return Settings(
@@ -18,7 +17,6 @@ def settings(tmp_path) -> Settings:
         mlflow_tracking_uri=str(tmp_path / "mlruns"),
         default_synthetic_rows=300,
     )
-
 
 @pytest.fixture
 def client(settings: Settings) -> Iterator[TestClient]:

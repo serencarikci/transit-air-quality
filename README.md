@@ -1,95 +1,6 @@
 # Transit Air Quality
 
-This project takes transit air-quality and occupancy data, processes it, stores it, and shows it on a dashboard.
-
-## Dashboard preview
-
-Sign in at http://localhost:4200 → **Continue as demo user**. Screenshots below use mock data when analytics-api is offline.
-
-### Overview
-
-`/overview`
-
-![Overview](docs/screenshots/overview.png)
-
-### Fleet
-
-`/fleet` — searchable vehicle table + Leaflet map
-
-![Fleet](docs/screenshots/fleet.png)
-
-### Air Quality
-
-`/air-quality`
-
-![Air Quality](docs/screenshots/air-quality.png)
-
-### Occupancy
-
-`/occupancy`
-
-![Occupancy](docs/screenshots/occupancy.png)
-
-### Data Quality
-
-`/data-quality`
-
-![Data Quality](docs/screenshots/data-quality.png)
-
-### Alerts
-
-`/alerts`
-
-![Alerts](docs/screenshots/alerts.png)
-
-## What is in the repo
-
-```
-backend/   # Java services, database, Kafka, and sample data
-ml/        # Python ML service (train and predict)
-frontend/  # Angular dashboard
-docs/      # Screenshots and docs assets
-```
-
-## Status
-
-| Part | Status |
-|------|--------|
-| Domain + event contracts | OK |
-| Timescale + Kafka (Compose) | OK |
-| ingestion-service | OK |
-| stream-processing-job (Flink) | OK |
-| ml service | OK |
-| analytics-api | In progress |
-| frontend | Dashboard MVP ready (mock fallback) |
-| Observability / Keycloak / CI | Configs ready |
-
-## How data flows
-
-```mermaid
-flowchart LR
-  Upload[CSV_JSON] --> Ingest[ingestion-service]
-  Ingest --> KafkaRaw[Kafka_raw]
-  KafkaRaw --> Flink[stream-processing-job]
-  Flink --> KafkaAgg[Kafka_aggregates]
-  Flink --> TS[(TimescaleDB)]
-  KafkaAgg --> API[analytics-api]
-  TS --> API
-  API --> UI[frontend]
-  API --> ML[ml]
-```
-
-## Tech stack
-
-| Layer | Choice |
-|-------|--------|
-| Java / Spring | Java 21, Spring Boot 4.1.0 |
-| Streaming | Kafka 4.3.1, Flink 2.2.1 |
-| Database | PostgreSQL 16 + TimescaleDB |
-| ML | Python 3.12, FastAPI, scikit-learn, MLflow |
-| Frontend | Angular 19, Material, ECharts, Leaflet |
-| Security | Keycloak realm `transitairquality` (demo JWT in local UI) |
-| Observability | OTel, Prometheus, Grafana, Loki, Jaeger |
+Transit air-quality and occupancy data → Kafka / Flink → TimescaleDB → dashboard and ML.
 
 ## Quick start
 
@@ -97,19 +8,35 @@ flowchart LR
 cp .env.example .env
 make setup
 make build
-make test
 make up
 ```
 
-### Frontend only (dashboard demo)
+| Service | URL |
+|---------|-----|
+| Dashboard | http://localhost:4200 |
+| Backend app | http://localhost:8080 (`/api/v1`, Swagger `/swagger-ui.html`) |
+| ML | http://localhost:8090 |
+| Kafka UI | http://localhost:8088 |
+| Keycloak | http://localhost:8081 |
+
+**Dashboard only (mock data):** `cd frontend && npm install && npm start` → Sign in → **Continue as demo user**.
+
+**Sample import** (app must be up):
 
 ```bash
-cd frontend
-npm install
-npm start
+make import-sample
+# or:
+curl -F file=@backend/datasets/samples/telemetry/synthetic_iot_telemetry_metrics.csv \
+  http://localhost:8080/api/v1/imports/telemetry
 ```
 
-Open http://localhost:4200 → **Sign in** → **Continue as demo user** → Overview.
+**ML only:**
+
+```bash
+cd ml && python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]" && pytest
+uvicorn app.main:app --host 0.0.0.0 --port 8090
+```
 
 ### Demo users (Keycloak)
 
@@ -120,26 +47,75 @@ Open http://localhost:4200 → **Sign in** → **Continue as demo user** → Ove
 | analyst | analyst | ANALYST, VIEWER |
 | viewer | viewer | VIEWER |
 
-### Sample import
+Local UI login uses a **demo JWT** (no OIDC round-trip). Keycloak users apply when the API runs with a secured profile.
 
-```bash
-curl -F file=@backend/datasets/samples/telemetry/synthetic_iot_telemetry_metrics.csv \
-  http://localhost:8082/api/v1/imports/telemetry
+## Repo layout
+
+```
+backend/   Spring Boot WAR + Flink job + infra + sample data
+frontend/  Angular 19 dashboard
+ml/        FastAPI train / predict service
+docs/      Screenshot assets
 ```
 
-### ML service
+## Data flow
 
-```bash
-cd ml && pip install -e ".[dev]" && pytest
-uvicorn app.main:app --port 8090
+```mermaid
+flowchart LR
+  Upload[CSV_JSON] --> App[Spring_Boot_WAR]
+  App --> KafkaRaw[Kafka_raw]
+  KafkaRaw --> Flink[stream-processing-job]
+  Flink --> KafkaAgg[Kafka_aggregates]
+  Flink --> TS[(TimescaleDB)]
+  KafkaAgg --> App
+  TS --> App
+  App --> UI[frontend]
+  App --> ML[ml]
 ```
 
-## Tests
+| Part | Status |
+|------|--------|
+| Ingestion API + Kafka publish | Ready |
+| Flink stream job | Ready |
+| Analytics REST | Domain ready; controllers still thin (UI uses mock fallback) |
+| Frontend | MVP with mock fallback |
+| ML service | Ready |
+| Keycloak / observability / CI | Config present |
 
-```bash
-make test
-cd ml && pytest
-```
+## Stack
+
+| Layer | Choice |
+|-------|--------|
+| Backend | Java 8, Spring Boot 2.7.18, WAR (WebLogic / Tomcat) |
+| Streaming | Kafka 3.6.2 (KRaft), Flink 1.15.4 |
+| DB | PostgreSQL 16 + TimescaleDB |
+| ML | Python 3.12, FastAPI, scikit-learn, MLflow |
+| UI | Angular 19, Material, ECharts, Leaflet |
+| Auth | Keycloak realm `transitairquality` |
+| Ops | OTel, Prometheus, Grafana, Loki, Jaeger |
+
+## Docs
+
+| File | Scope |
+|------|--------|
+| [backend/README.md](backend/README.md) | Build, API, Kafka, Flink, WebLogic |
+| [frontend/README.md](frontend/README.md) | Dashboard, auth, routes, env |
+| [ml/README.md](ml/README.md) | Train / predict API |
+
+Sample CSVs under `backend/datasets/` are **synthetic** — no real operational telemetry is published.
+
+## Dashboard preview
+
+Mock data when the backend is offline. Sign in at http://localhost:4200 → **Continue as demo user**.
+
+`/overview` · `/fleet` · `/air-quality` · `/occupancy` · `/data-quality` · `/alerts`
+
+![Overview](docs/screenshots/overview.png)
+![Fleet](docs/screenshots/fleet.png)
+![Air Quality](docs/screenshots/air-quality.png)
+![Occupancy](docs/screenshots/occupancy.png)
+![Data Quality](docs/screenshots/data-quality.png)
+![Alerts](docs/screenshots/alerts.png)
 
 ## License
 

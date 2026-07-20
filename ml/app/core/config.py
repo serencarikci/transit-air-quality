@@ -6,7 +6,6 @@ from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
 class Settings(BaseSettings):
     """Application settings.
 
@@ -28,7 +27,6 @@ class Settings(BaseSettings):
     mlflow_tracking_uri: str = "./mlruns"
     mlflow_experiment_name: str = "transitairquality-ml-service"
     model_registry_dir: str = "./model_registry"
-
 
 @lru_cache
 def get_settings() -> Settings:

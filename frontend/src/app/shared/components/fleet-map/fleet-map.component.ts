@@ -15,13 +15,10 @@ const RISK_COLOR: Record<string, string> = {
   CRITICAL: '#991b1b',
 };
 
-// Angular's esbuild builder bundles asset URLs referenced this way, which
-// avoids the classic "broken marker icon" issue with Leaflet + webpack/esbuild.
 const markerIconUrl = new URL('leaflet/dist/images/marker-icon.png', import.meta.url).href;
 const markerIconRetinaUrl = new URL('leaflet/dist/images/marker-icon-2x.png', import.meta.url).href;
 const markerShadowUrl = new URL('leaflet/dist/images/marker-shadow.png', import.meta.url).href;
 
-/** Reusable Leaflet map plotting fleet vehicle positions, colored by risk level. */
 @Component({
   selector: 'app-fleet-map',
   standalone: true,
@@ -45,7 +42,7 @@ export class FleetMapComponent implements AfterViewInit, OnDestroy {
   private markerLayer: L.LayerGroup | undefined;
 
   constructor() {
-    // Signal inputs don't trigger ngOnChanges, so react to `markers()` here instead.
+
     effect(() => {
       this.markers();
       this.renderMarkers();
@@ -92,8 +89,6 @@ export class FleetMapComponent implements AfterViewInit, OnDestroy {
   }
 }
 
-// Keep default icon URLs valid even though this component uses divIcon
-// markers; some Leaflet internals (e.g. popup close button) still reference them.
 L.Icon.Default.mergeOptions({
   iconUrl: markerIconUrl,
   iconRetinaUrl: markerIconRetinaUrl,

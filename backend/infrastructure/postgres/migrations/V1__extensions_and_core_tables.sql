@@ -1,14 +1,6 @@
--- =============================================================================
--- V1__extensions_and_core_tables.sql
--- TransitSense Phase 1 schema: TimescaleDB extension + core relational tables.
--- All timestamps are stored as timestamptz (UTC).
--- =============================================================================
+
 
 CREATE EXTENSION IF NOT EXISTS timescaledb;
-
--- -----------------------------------------------------------------------------
--- Reference / master data
--- -----------------------------------------------------------------------------
 
 CREATE TABLE vehicles (
     id              UUID PRIMARY KEY,
@@ -66,10 +58,6 @@ CREATE TABLE trips (
 
 CREATE INDEX idx_trips_vehicle_time ON trips (vehicle_id, started_at DESC);
 
--- -----------------------------------------------------------------------------
--- Time-series fact tables (hypertable conversion in V2)
--- -----------------------------------------------------------------------------
-
 CREATE TABLE sensor_measurements (
     id              UUID NOT NULL,
     event_id        TEXT NOT NULL,
@@ -107,10 +95,6 @@ CREATE TABLE passenger_observations (
     ingested_at             TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     PRIMARY KEY (id, event_time)
 );
-
--- -----------------------------------------------------------------------------
--- Import tracking & quality
--- -----------------------------------------------------------------------------
 
 CREATE TABLE dataset_imports (
     id                  UUID PRIMARY KEY,
@@ -164,10 +148,6 @@ CREATE INDEX idx_data_quality_issues_code_time
 
 CREATE INDEX idx_data_quality_issues_entity
     ON data_quality_issues (entity_type, entity_id, detected_at DESC);
-
--- -----------------------------------------------------------------------------
--- Alerts, predictions, model registry
--- -----------------------------------------------------------------------------
 
 CREATE TABLE alerts (
     id                  UUID PRIMARY KEY,

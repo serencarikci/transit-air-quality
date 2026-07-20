@@ -8,7 +8,6 @@ export interface BarChartDatum {
   readonly color?: string;
 }
 
-/** Reusable categorical bar chart used by issue categories, status counts, risk distribution. */
 @Component({
   selector: 'app-bar-chart',
   standalone: true,

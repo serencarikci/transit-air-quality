@@ -7,15 +7,10 @@ scrape_configs:
     static_configs:
       - targets: ["localhost:9090"]
 
-  - job_name: ingestion-service
+  - job_name: app
     metrics_path: /actuator/prometheus
     static_configs:
-      - targets: ["ingestion-service:8082"]
-
-  - job_name: analytics-api
-    metrics_path: /actuator/prometheus
-    static_configs:
-      - targets: ["analytics-api:8080"]
+      - targets: ["app:8080"]
 
   - job_name: ml-service
     metrics_path: /metrics

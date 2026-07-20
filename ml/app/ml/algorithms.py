@@ -21,7 +21,6 @@ from app.models.schemas import Algorithm, ModelMetrics, PredictionType
 
 ANOMALY_ALGORITHMS = frozenset({Algorithm.ISOLATION_FOREST})
 
-
 def aqi_range(air_quality: float) -> str:
     """Colab AQI bands (higher indoor air_quality score = better)."""
     if air_quality >= 98:
@@ -34,16 +33,13 @@ def aqi_range(air_quality: float) -> str:
         return "UNHEALTHY"
     return "HAZARDOUS"
 
-
 def default_algorithm(prediction_type: PredictionType) -> Algorithm:
     if prediction_type == PredictionType.SENSOR_ANOMALY:
         return Algorithm.ISOLATION_FOREST
     return Algorithm.RANDOM_FOREST
 
-
 def is_anomaly_algorithm(algorithm: Algorithm) -> bool:
     return algorithm in ANOMALY_ALGORITHMS
-
 
 def build_estimator(
     algorithm: Algorithm,
@@ -70,7 +66,6 @@ def build_estimator(
         return IsolationForest(random_state=random_seed, **params)
     raise ValueError(f"Unsupported algorithm: {algorithm}")
 
-
 def compute_regression_metrics(
     y_true: NDArray[np.float64], y_pred: NDArray[np.float64]
 ) -> ModelMetrics:
@@ -83,7 +78,6 @@ def compute_regression_metrics(
         else None
     )
     return ModelMetrics(mae=mae, rmse=rmse, r2=r2, mape=mape)
-
 
 def log_regression_metrics(metrics: ModelMetrics) -> None:
     import mlflow

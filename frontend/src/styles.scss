@@ -1,5 +1,5 @@
 :root {
-  /* Clear-air dashboard: cool, no amber/yellow */
+
   --taq-ink: #0f172a;
   --taq-text: #1e293b;
   --taq-muted: #64748b;
@@ -13,7 +13,6 @@
   --taq-radius: 12px;
   --taq-font: Manrope, sans-serif;
 
-  /* AQI without yellow */
   --taq-aqi-good: #16a34a;
   --taq-aqi-moderate: #ea580c;
   --taq-aqi-unhealthy: #dc2626;
@@ -35,7 +34,6 @@
   --mat-sys-error: #dc2626;
   --mat-sys-on-error: #ffffff;
 
-  /* Force Manrope across Material typography tokens */
   --mat-sys-body-large-font: var(--taq-font);
   --mat-sys-body-medium-font: var(--taq-font);
   --mat-sys-body-small-font: var(--taq-font);

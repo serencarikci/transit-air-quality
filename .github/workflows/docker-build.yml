@@ -13,11 +13,8 @@ jobs:
       matrix:
         include:
           - context: .
-            dockerfile: backend/ingestion-service/Dockerfile
-            name: ingestion-service
-          - context: .
-            dockerfile: backend/analytics-api/Dockerfile
-            name: analytics-api
+            dockerfile: backend/app/Dockerfile
+            name: app
           - context: .
             dockerfile: backend/stream-processing-job/Dockerfile
             name: stream-processing-job

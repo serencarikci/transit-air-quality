@@ -7,24 +7,20 @@
   <parent>
     <groupId>dev.transitairquality</groupId>
     <artifactId>transit-air-quality</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>1.0</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
 
   <artifactId>stream-processing-job</artifactId>
   <packaging>jar</packaging>
   <name>TransitAirQuality Stream Processing Job</name>
-  <description>Apache Flink DataStream job: validation, dedup, windows, aggregates, and Timescale sink (Phase 3)</description>
+  <description>Apache Flink 1.15 DataStream job (Java 8 shaded JAR)</description>
 
   <properties>
-    <postgresql.version>42.7.4</postgresql.version>
-    <slf4j.version>2.0.16</slf4j.version>
-    <log4j.version>2.24.3</log4j.version>
     <main.class>dev.transitairquality.stream.StreamJobApplication</main.class>
   </properties>
 
   <dependencies>
-    <!-- TransitAirQuality shared libraries -->
     <dependency>
       <groupId>dev.transitairquality</groupId>
       <artifactId>domain-model</artifactId>
@@ -34,7 +30,6 @@
       <artifactId>event-contracts</artifactId>
     </dependency>
 
-    <!-- Flink core: provided by the cluster/lib classpath at runtime (version managed in parent POM) -->
     <dependency>
       <groupId>org.apache.flink</groupId>
       <artifactId>flink-streaming-java</artifactId>
@@ -45,8 +40,6 @@
       <artifactId>flink-clients</artifactId>
       <scope>provided</scope>
     </dependency>
-
-    <!-- Kafka connector: not part of the Flink distribution, must be shaded into the job jar -->
     <dependency>
       <groupId>org.apache.flink</groupId>
       <artifactId>flink-connector-kafka</artifactId>
@@ -56,46 +49,36 @@
       <artifactId>flink-connector-base</artifactId>
     </dependency>
 
-    <!-- JDBC sink to TimescaleDB (plain JDBC, no flink-connector-jdbc dependency yet for Flink 2.2) -->
     <dependency>
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
-      <version>${postgresql.version}</version>
     </dependency>
 
-    <!-- Jackson 2 for Flink job (Spring Boot 4 apps use Jackson 3 separately) -->
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
-      <version>2.18.2</version>
     </dependency>
     <dependency>
       <groupId>com.fasterxml.jackson.datatype</groupId>
       <artifactId>jackson-datatype-jsr310</artifactId>
-      <version>2.18.2</version>
     </dependency>
 
-    <!-- Logging: bindings provided by the Flink distribution at runtime -->
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-api</artifactId>
-      <version>${slf4j.version}</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>org.apache.logging.log4j</groupId>
-      <artifactId>log4j-slf4j2-impl</artifactId>
-      <version>${log4j.version}</version>
+      <artifactId>log4j-slf4j-impl</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.apache.logging.log4j</groupId>
       <artifactId>log4j-core</artifactId>
-      <version>${log4j.version}</version>
       <scope>test</scope>
     </dependency>
 
-    <!-- Test -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
@@ -134,14 +117,11 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <configuration>
-          <argLine>-Duser.timezone=UTC --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED</argLine>
-        </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-shade-plugin</artifactId>
-        <version>3.6.0</version>
+        <version>3.5.1</version>
         <executions>
           <execution>
             <phase>package</phase>
@@ -164,7 +144,7 @@
                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                   <mainClass>${main.class}</mainClass>
                 </transformer>
-                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
               </transformers>
             </configuration>
           </execution>

@@ -20,11 +20,6 @@ function describeError(error: HttpErrorResponse): string {
   return `Request failed (HTTP ${error.status}).`;
 }
 
-/**
- * Surfaces API failures as toasts, then re-throws so feature services can
- * still apply mock fallback. When mock fallback is on, connection failures
- * stay silent — the UI will load demo data instead.
- */
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const notifications = inject(NotificationService);
 

@@ -5,13 +5,6 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../core/services/auth.service';
 
-/**
- * There is no real identity provider wired up in Phase 5. This page mints a
- * local demo JWT (see `AuthService.loginAsDemoUser`) so the route guard and
- * the auth interceptor have something realistic to exercise. In production
- * this would redirect to Keycloak (`transitairquality-dashboard` client, realm
- * `transitairquality`) instead.
- */
 @Component({
   selector: 'app-login',
   standalone: true,

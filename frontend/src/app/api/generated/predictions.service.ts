@@ -5,10 +5,6 @@ import { ModelVersion, Prediction, PredictionRequest, TrainModelRequest } from '
 import { BaseApiService } from './base.service';
 import { BASE_PATH } from './configuration';
 
-/**
- * Generated-compatible client for `/predictions` and `/models`, documented in
- * docs/api/README.md. See `api/generated/README.md`.
- */
 @Injectable({ providedIn: 'root' })
 export class PredictionsService extends BaseApiService {
   constructor(

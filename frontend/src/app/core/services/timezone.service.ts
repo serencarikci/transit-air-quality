@@ -4,11 +4,6 @@ export type TimezoneMode = 'utc' | 'local';
 
 const STORAGE_KEY = 'transitairquality.timezoneMode';
 
-/**
- * All API timestamps are ISO-8601 UTC (per docs/api/README.md). This service
- * holds the dashboard-wide display preference so every chart/table/date can
- * consistently render either the raw UTC instant or the browser's local time.
- */
 @Injectable({ providedIn: 'root' })
 export class TimezoneService {
   private readonly modeSignal = signal<TimezoneMode>(this.readStoredMode());
