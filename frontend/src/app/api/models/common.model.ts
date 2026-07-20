@@ -38,14 +38,6 @@ export type ImportStatus =
   | 'FAILED'
   | 'DUPLICATE_REJECTED';
 
-export type ModelStatus = 'TRAINING' | 'TRAINED' | 'ACTIVE' | 'RETIRED' | 'FAILED';
-
-export type PredictionType =
-  | 'NEXT_15_MINUTE_CO2'
-  | 'NEXT_STOP_OCCUPANCY'
-  | 'AIR_QUALITY_RISK'
-  | 'SENSOR_ANOMALY';
-
 export type TimeBucket = '1m' | '5m' | '15m' | '1h' | '1d';
 
 export interface PageResponse<T> {

@@ -1,4 +1,4 @@
-.PHONY: setup build test lint up down logs seed import-sample e2e clean help
+.PHONY: setup build test lint up down logs seed import-sample clean help
 
 MVN ?= mvn
 COMPOSE ?= docker compose
@@ -6,11 +6,11 @@ BACKEND_POM ?= backend/pom.xml
 
 help:
 	@echo "Transit Air Quality"
-	@echo "  make setup | build | test | lint | up | down | logs | seed | import-sample | e2e | clean"
+	@echo "  make setup | build | test | lint | up | down | logs | seed | import-sample | clean"
 
 setup:
 	@echo "==> Checking toolchain"
-	@command -v java >/dev/null || (echo "Java 21+ required" && exit 1)
+	@command -v java >/dev/null || (echo "Java required (project targets 1.8)" && exit 1)
 	@command -v $(MVN) >/dev/null || (echo "Maven required" && exit 1)
 	@java -version 2>&1 | head -1
 	@$(MVN) -version | head -1
@@ -46,9 +46,6 @@ import-sample:
 	@echo "POST sample CSV to app (must be running on :8080)"
 	@curl -sf -F file=@backend/datasets/samples/telemetry/synthetic_iot_telemetry_metrics.csv \
 		http://localhost:8080/api/v1/imports/telemetry || echo "app not reachable"
-
-e2e:
-	@echo "Playwright: cd frontend && npm run e2e"
 
 clean:
 	$(MVN) -f $(BACKEND_POM) -B clean

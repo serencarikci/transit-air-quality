@@ -1,6 +1,6 @@
 # Transit Air Quality
 
-Transit air-quality and occupancy data → Kafka / Flink → TimescaleDB → dashboard and ML.
+Platform for real-time air quality and occupancy on transit vehicles. It uses Kafka and Flink for streaming, TimescaleDB for storage, ML for predictions, and an Angular dashboard.
 
 ## Quick start
 

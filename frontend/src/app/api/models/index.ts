@@ -6,6 +6,5 @@ export * from './occupancy.model';
 export * from './air-quality.model';
 export * from './alert.model';
 export * from './import.model';
-export * from './prediction.model';
 export * from './data-quality.model';
 export * from './overview.model';

@@ -29,8 +29,3 @@ jobs:
         run: npm test -- --watch=false --browsers=ChromeHeadless
       - name: Build
         run: npm run build
-      - name: Playwright smoke
-        run: |
-          npx playwright install --with-deps chromium
-          npm run e2e --if-present
-        continue-on-error: true

@@ -21,9 +21,6 @@ jobs:
           - context: ml
             dockerfile: ml/Dockerfile
             name: ml-service
-          - context: frontend
-            dockerfile: frontend/Dockerfile
-            name: web-dashboard
     steps:
       - uses: actions/checkout@v4
       - name: Set up Docker Buildx

@@ -110,5 +110,4 @@ Lists may be a bare array or `{ content: T[] }` — clients normalize both.
 
 - Real Keycloak OIDC login  
 - Predictions / Imports / System Health pages (not in nav)  
-- Playwright e2e not set up (`e2e/` removed)  
 - No frontend Docker image yet  

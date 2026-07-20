@@ -22,6 +22,9 @@
 .vscode/
 *.swp
 .DS_Store
+.classpath
+.project
+.settings/
 
 # Env / secrets
 .env
