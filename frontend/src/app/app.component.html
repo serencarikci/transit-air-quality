@@ -1,0 +1,55 @@
+<mat-sidenav-container class="app-shell">
+  <mat-sidenav mode="side" opened class="app-shell__sidenav" [attr.aria-label]="'Main navigation'">
+    <div class="app-shell__brand">
+      <mat-icon aria-hidden="true">directions_bus</mat-icon>
+      <span>{{ appTitle }}</span>
+    </div>
+    <mat-nav-list role="navigation">
+      @for (link of navLinks; track link.path) {
+        <a
+          mat-list-item
+          [routerLink]="link.path"
+          routerLinkActive="app-shell__nav-link--active"
+          [attr.aria-label]="link.label"
+        >
+          <mat-icon matListItemIcon aria-hidden="true">{{ link.icon }}</mat-icon>
+          <span matListItemTitle>{{ link.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="app-shell__toolbar">
+      <span class="app-shell__toolbar-spacer"></span>
+
+      <button
+        mat-icon-button
+        type="button"
+        [matTooltip]="timezone.isUtc() ? 'Switch to local time' : 'Switch to UTC'"
+        [attr.aria-label]="timezone.isUtc() ? 'Switch to local time' : 'Switch to UTC time'"
+        (click)="timezone.toggle()"
+      >
+        <mat-icon aria-hidden="true">schedule</mat-icon>
+      </button>
+      <span class="app-shell__tz-label">{{ timezone.isUtc() ? 'UTC' : 'Local' }}</span>
+
+      @if (auth.isAuthenticated()) {
+        <span class="app-shell__user">{{ auth.currentUser()?.subject }}</span>
+        <button mat-button type="button" (click)="auth.logout()">
+          <mat-icon aria-hidden="true">logout</mat-icon>
+          Sign out
+        </button>
+      } @else {
+        <a mat-button routerLink="/login">
+          <mat-icon aria-hidden="true">login</mat-icon>
+          Sign in
+        </a>
+      }
+    </mat-toolbar>
+
+    <main class="app-shell__main">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

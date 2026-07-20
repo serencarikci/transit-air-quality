@@ -1,0 +1,93 @@
+<div class="app-page">
+  <div class="app-page__header">
+    <h1>Overview</h1>
+    @if (overview()?.latestMeasurementAt) {
+      <span>Last measurement: {{ timezone.format(overview()?.latestMeasurementAt) }}</span>
+    }
+  </div>
+
+  @if (loading()) {
+    <app-loading label="Loading overview…" />
+  } @else if (!overview()) {
+    <app-empty-state
+      icon="dashboard"
+      title="Could not load overview data"
+      description="Cannot reach analytics-api and mock data is disabled."
+    />
+  } @else {
+    <section class="app-grid" aria-label="Key indicators">
+      <app-kpi-card label="Active Vehicles" [value]="overview()!.activeVehicleCount" icon="directions_bus" />
+      <app-kpi-card label="Active Sensors" [value]="overview()!.activeSensorCount" icon="sensors" />
+      <app-kpi-card
+        label="High-Risk Vehicles"
+        [value]="overview()!.highRiskVehicleCount"
+        icon="warning"
+        [accent]="overview()!.highRiskVehicleCount > 0"
+      />
+      <app-kpi-card
+        label="Data Quality Issues"
+        [value]="overview()!.dataQualityIssueCount"
+        icon="fact_check"
+        [accent]="overview()!.dataQualityIssueCount > 50"
+      />
+    </section>
+
+    <section class="app-grid" aria-label="Metric summaries">
+      <app-kpi-card
+        label="Average CO2"
+        [value]="overview()!.co2Summary.avg + ' ' + overview()!.co2Summary.unit"
+        [hint]="'min ' + overview()!.co2Summary.min + ' / max ' + overview()!.co2Summary.max"
+        icon="co2"
+      />
+      <app-kpi-card
+        label="Average PM2.5"
+        [value]="overview()!.pm25Summary.avg + ' ' + overview()!.pm25Summary.unit"
+        [hint]="'min ' + overview()!.pm25Summary.min + ' / max ' + overview()!.pm25Summary.max"
+        icon="blur_on"
+      />
+      <app-kpi-card
+        label="Average Occupancy"
+        [value]="(overview()!.occupancySummary.fleetAverageRatio * 100).toFixed(0) + '%'"
+        [hint]="'Peak: ' + (overview()!.occupancySummary.peakRatio * 100).toFixed(0) + '%'"
+        icon="groups"
+      />
+      <app-kpi-card
+        label="Over-Capacity Vehicles"
+        [value]="overview()!.occupancySummary.overCapacityVehicleCount"
+        icon="report"
+        [accent]="overview()!.occupancySummary.overCapacityVehicleCount > 0"
+      />
+    </section>
+
+    <section class="app-card-grid">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Import Status</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          @if (importStatusChartData().length > 0) {
+            <app-bar-chart [data]="importStatusChartData()" [height]="220" ariaLabel="Import status chart" />
+          } @else {
+            <app-empty-state icon="upload_file" title="No import data" />
+          }
+        </mat-card-content>
+        <mat-card-actions>
+          <a mat-button routerLink="/imports">View all imports</a>
+        </mat-card-actions>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Quick Links</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-list>
+            <a mat-list-item routerLink="/fleet">Open fleet list and map</a>
+            <a mat-list-item routerLink="/alerts">Review open alerts</a>
+            <a mat-list-item routerLink="/data-quality">Review data quality issues</a>
+          </mat-list>
+        </mat-card-content>
+      </mat-card>
+    </section>
+  }
+</div>

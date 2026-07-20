@@ -1,0 +1,27 @@
+{
+  "title": "Kafka Processing",
+  "uid": "ts-kafka-processing",
+  "tags": ["transitairquality", "kafka"],
+  "schemaVersion": 39,
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "title": "Late events",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(rate(telemetry_events_late_total[5m]))", "legendFormat": "late/s" }]
+    },
+    {
+      "title": "Duplicates",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum(rate(telemetry_events_duplicate_total[5m]))", "legendFormat": "dup/s" }]
+    },
+    {
+      "title": "Processing latency",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(telemetry_processing_latency_seconds_bucket[5m])) by (le))", "legendFormat": "p95" }]
+    }
+  ]
+}

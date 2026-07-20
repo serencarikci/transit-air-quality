@@ -1,0 +1,64 @@
+<div class="app-page">
+  <div class="app-page__header">
+    <h1>Air Quality</h1>
+  </div>
+
+  @if (loading()) {
+    <app-loading label="Loading air quality analytics…" />
+  } @else if (!analytics()) {
+    <app-empty-state icon="air" title="Could not load air quality data" />
+  } @else {
+    <section class="app-grid">
+      <app-kpi-card label="Fleet Average Risk Score" [value]="analytics()!.fleetAverageRiskScore" icon="air" />
+      <app-kpi-card
+        label="High-Risk Vehicles"
+        [value]="analytics()!.highRiskVehicleCount"
+        icon="warning"
+        [accent]="analytics()!.highRiskVehicleCount > 0"
+      />
+      @if (correlation()) {
+        <app-kpi-card
+          [label]="correlation()!.metricA + ' / ' + correlation()!.metricB + ' Correlation'"
+          [value]="correlation()!.correlationCoefficient"
+          [hint]="correlation()!.sampleSize + ' samples'"
+          icon="scatter_plot"
+        />
+      }
+    </section>
+
+    <section class="app-card-grid">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Risk Level Distribution</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <app-bar-chart [data]="distributionChartData()" ariaLabel="Risk level distribution chart" />
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Vehicle Risk Ranking</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <table mat-table [dataSource]="rankedVehicles()" class="mat-elevation-z1">
+            <ng-container matColumnDef="vehicleId">
+              <th mat-header-cell *matHeaderCellDef>Vehicle</th>
+              <td mat-cell *matCellDef="let row"><a [routerLink]="['/fleet', row.vehicleId]">{{ row.vehicleId }}</a></td>
+            </ng-container>
+            <ng-container matColumnDef="riskScore">
+              <th mat-header-cell *matHeaderCellDef>Risk Score</th>
+              <td mat-cell *matCellDef="let row">{{ row.riskScore }}</td>
+            </ng-container>
+            <ng-container matColumnDef="riskLevel">
+              <th mat-header-cell *matHeaderCellDef>Level</th>
+              <td mat-cell *matCellDef="let row">{{ row.riskLevel }}</td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+          </table>
+        </mat-card-content>
+      </mat-card>
+    </section>
+  }
+</div>

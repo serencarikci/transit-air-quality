@@ -1,0 +1,258 @@
+# TransitAirQuality full stack (Phase 7)
+# Usage: cp .env.example .env && docker compose up --build
+
+services:
+  postgres-timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: ts-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-transitairquality}
+      POSTGRES_USER: ${POSTGRES_USER:-transitairquality}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-transitairquality_dev_change_me}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ts_pg_data:/var/lib/postgresql/data
+      - ./backend/infrastructure/postgres/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-transitairquality} -d ${POSTGRES_DB:-transitairquality}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  kafka:
+    image: apache/kafka:4.3.1
+    container_name: ts-kafka
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093,EXTERNAL://0.0.0.0:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+
+  kafka-init:
+    image: apache/kafka:4.3.1
+    container_name: ts-kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    volumes:
+      - ./backend/infrastructure/kafka/create-topics.sh:/create-topics.sh:ro
+    entrypoint: ["/bin/bash", "/create-topics.sh"]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC_PARTITIONS: 6
+      KAFKA_TOPIC_REPLICATION_FACTOR: 1
+    restart: "no"
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:v0.7.2
+    container_name: ts-kafka-ui
+    depends_on:
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_CLUSTERS_0_NAME: transitairquality
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+    ports:
+      - "${KAFKA_UI_PORT:-8088}:8080"
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1.0
+    container_name: ts-keycloak
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin_change_me}
+      KC_HTTP_PORT: 8080
+    volumes:
+      - ./backend/infrastructure/keycloak/realm-transitairquality.json:/opt/keycloak/data/import/realm-transitairquality.json:ro
+    ports:
+      - "${KEYCLOAK_PORT:-8081}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+
+  ingestion-service:
+    build:
+      context: .
+      dockerfile: backend/ingestion-service/Dockerfile
+    container_name: ts-ingestion
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      JDBC_URL: jdbc:postgresql://postgres-timescaledb:5432/${POSTGRES_DB:-transitairquality}
+      POSTGRES_USER: ${POSTGRES_USER:-transitairquality}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-transitairquality_dev_change_me}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      ANONYMIZATION_SALT: ${ANONYMIZATION_SALT:-local-dev-salt-change-me}
+    ports:
+      - "${INGESTION_SERVICE_PORT:-8082}:8082"
+    depends_on:
+      postgres-timescaledb:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8082/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+
+  analytics-api:
+    build:
+      context: .
+      dockerfile: backend/analytics-api/Dockerfile
+    container_name: ts-analytics
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      JDBC_URL: jdbc:postgresql://postgres-timescaledb:5432/${POSTGRES_DB:-transitairquality}
+      POSTGRES_USER: ${POSTGRES_USER:-transitairquality}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-transitairquality_dev_change_me}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      ML_SERVICE_URL: http://ml-service:8090
+      KEYCLOAK_URL: http://keycloak:8080
+    ports:
+      - "${ANALYTICS_API_PORT:-8080}:8080"
+    depends_on:
+      postgres-timescaledb:
+        condition: service_healthy
+      ml-service:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+
+  ml-service:
+    build:
+      context: ml
+    container_name: ts-ml
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    ports:
+      - "${ML_SERVICE_PORT:-8090}:8090"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  web-dashboard:
+    build:
+      context: frontend
+    container_name: ts-dashboard
+    ports:
+      - "${WEB_DASHBOARD_PORT:-4200}:80"
+    depends_on:
+      analytics-api:
+        condition: service_started
+
+  flink-jobmanager:
+    image: flink:1.20-java21
+    container_name: ts-flink-jm
+    command: jobmanager
+    environment:
+      JOB_MANAGER_RPC_ADDRESS: flink-jobmanager
+    ports:
+      - "8083:8081"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8081/config || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  flink-taskmanager:
+    image: flink:1.20-java21
+    container_name: ts-flink-tm
+    command: taskmanager
+    environment:
+      JOB_MANAGER_RPC_ADDRESS: flink-jobmanager
+    depends_on:
+      flink-jobmanager:
+        condition: service_healthy
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.19.0
+    container_name: ts-mlflow
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000"]
+    ports:
+      - "${MLFLOW_PORT:-5000}:5000"
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    container_name: ts-prometheus
+    volumes:
+      - ./backend/infrastructure/observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: ts-grafana
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./backend/infrastructure/grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+  loki:
+    image: grafana/loki:3.3.2
+    container_name: ts-loki
+    command: ["-config.file=/etc/loki/loki-config.yaml"]
+    volumes:
+      - ./backend/infrastructure/observability/loki/loki-config.yaml:/etc/loki/loki-config.yaml:ro
+    ports:
+      - "3100:3100"
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.116.1
+    container_name: ts-otel
+    command: ["--config=/etc/otel/otel-collector-config.yaml"]
+    volumes:
+      - ./backend/infrastructure/observability/otel/otel-collector-config.yaml:/etc/otel/otel-collector-config.yaml:ro
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.64.0
+    container_name: ts-jaeger
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"
+      - "4319:4317"
+
+volumes:
+  ts_pg_data:

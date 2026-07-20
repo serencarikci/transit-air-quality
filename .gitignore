@@ -1,0 +1,47 @@
+# Build
+**/target/
+**/dist/
+**/build/
+**/.angular/
+**/node_modules/
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/coverage/
+**/.coverage
+**/htmlcov/
+**/*.lcov
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+
+# Env / secrets
+.env
+.env.local
+*.pem
+*.key
+secrets/
+
+# Logs / docker
+*.log
+logs/
+.docker-data/
+.trap-lock
+
+# Generated / ML
+**/generated/
+mlruns/
+mlartifacts/
+**/artifacts/
+**/model_registry/
+**/*.egg-info/
+Thumbs.db
+.history/

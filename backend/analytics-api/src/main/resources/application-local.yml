@@ -1,0 +1,7 @@
+spring:
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    dev.transitairquality.analytics: DEBUG

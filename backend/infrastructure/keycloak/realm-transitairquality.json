@@ -1,0 +1,98 @@
+{
+  "realm": "transitairquality",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "Full platform administration" },
+      { "name": "DATA_ENGINEER", "description": "Imports and model training" },
+      { "name": "ANALYST", "description": "Analytics and alert acknowledgement" },
+      { "name": "VIEWER", "description": "Read-only dashboard access" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "transitairquality-api",
+      "name": "TransitAirQuality API",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "transitairquality-api-secret-change-me",
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["http://localhost:4200/*", "http://localhost:8080/*"],
+      "webOrigins": ["http://localhost:4200", "http://localhost:8080"],
+      "protocol": "openid-connect",
+      "attributes": {
+        "access.token.lifespan": "3600"
+      }
+    },
+    {
+      "clientId": "transitairquality-dashboard",
+      "name": "Transit Air Quality",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["http://localhost:4200/*"],
+      "webOrigins": ["http://localhost:4200"],
+      "protocol": "openid-connect"
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@transitairquality.dev",
+      "emailVerified": true,
+      "firstName": "Platform",
+      "lastName": "Admin",
+      "credentials": [
+        { "type": "password", "value": "admin", "temporary": false }
+      ],
+      "realmRoles": ["ADMIN", "DATA_ENGINEER", "ANALYST", "VIEWER"]
+    },
+    {
+      "username": "engineer",
+      "enabled": true,
+      "email": "engineer@transitairquality.dev",
+      "emailVerified": true,
+      "firstName": "Data",
+      "lastName": "Engineer",
+      "credentials": [
+        { "type": "password", "value": "engineer", "temporary": false }
+      ],
+      "realmRoles": ["DATA_ENGINEER", "ANALYST", "VIEWER"]
+    },
+    {
+      "username": "analyst",
+      "enabled": true,
+      "email": "analyst@transitairquality.dev",
+      "emailVerified": true,
+      "firstName": "Fleet",
+      "lastName": "Analyst",
+      "credentials": [
+        { "type": "password", "value": "analyst", "temporary": false }
+      ],
+      "realmRoles": ["ANALYST", "VIEWER"]
+    },
+    {
+      "username": "viewer",
+      "enabled": true,
+      "email": "viewer@transitairquality.dev",
+      "emailVerified": true,
+      "firstName": "Read",
+      "lastName": "Only",
+      "credentials": [
+        { "type": "password", "value": "viewer", "temporary": false }
+      ],
+      "realmRoles": ["VIEWER"]
+    }
+  ]
+}

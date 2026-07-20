@@ -1,0 +1,50 @@
+.app-shell {
+  height: 100vh;
+}
+
+.app-shell__sidenav {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.app-shell__nav-link--active {
+  background: rgba(0, 0, 0, 0.06);
+  font-weight: 600;
+}
+
+.app-shell__toolbar {
+  display: flex;
+  gap: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-shell__toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.app-shell__tz-label {
+  font-size: 0.8rem;
+  min-width: 2.5rem;
+}
+
+.app-shell__user {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.app-shell__main {
+  min-height: calc(100vh - 64px);
+  background: #fafafa;
+}

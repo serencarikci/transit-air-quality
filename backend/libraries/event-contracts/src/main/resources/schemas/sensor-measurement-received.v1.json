@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://transitairquality.dev/schemas/sensor-measurement-received.v1.json",
+  "title": "SensorMeasurementReceived v1",
+  "type": "object",
+  "required": ["eventId", "vehicleId", "sensorId", "metric", "numericValue", "unit", "eventTime"],
+  "properties": {
+    "eventId": { "type": "string" },
+    "vehicleId": { "type": "string" },
+    "sensorId": { "type": "string" },
+    "sensorModel": { "type": "string" },
+    "metric": { "type": "string" },
+    "numericValue": { "type": "number" },
+    "unit": { "type": "string" },
+    "eventTime": { "type": "string", "format": "date-time" },
+    "ingestedAt": { "type": "string", "format": "date-time" },
+    "latitude": { "type": ["number", "null"] },
+    "longitude": { "type": ["number", "null"] },
+    "sourceFile": { "type": ["string", "null"] },
+    "metadata": { "type": "object" }
+  }
+}

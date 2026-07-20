@@ -1,0 +1,20 @@
+{
+  "title": "Dataset Imports",
+  "uid": "ts-dataset-imports",
+  "tags": ["transitairquality", "imports"],
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "title": "Rows imported",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(rate(dataset_import_rows_total[5m]))", "legendFormat": "rows/s" }]
+    },
+    {
+      "title": "Import errors",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum(rate(dataset_import_errors_total[5m]))", "legendFormat": "errors/s" }]
+    }
+  ]
+}

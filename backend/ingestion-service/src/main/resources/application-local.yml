@@ -1,0 +1,17 @@
+spring:
+  autoconfigure:
+    exclude: []
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/transitairquality
+  kafka:
+    producer:
+      properties:
+        max.block.ms: 5000
+
+logging:
+  level:
+    root: INFO
+    dev.transitairquality: DEBUG

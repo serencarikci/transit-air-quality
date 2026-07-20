@@ -1,0 +1,15 @@
+{
+  "_comment": "SYNTHETIC / ANONYMIZED SAMPLE outdoor payload (hondetec)",
+  "sensorModel": "hondetec",
+  "vehicleId": "27006",
+  "sensorId": "hondetec-syn-01",
+  "eventTime": "2022-08-18T15:33:00Z",
+  "measurements": {
+    "pm2.5": 18.5,
+    "pm10": 32.1,
+    "co": 0.4,
+    "so2": 0.01,
+    "o3": 0.03,
+    "temperature": 29.2
+  }
+}

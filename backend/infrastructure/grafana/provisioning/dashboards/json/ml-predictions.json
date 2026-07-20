@@ -1,0 +1,20 @@
+{
+  "title": "ML Predictions",
+  "uid": "ts-ml-predictions",
+  "tags": ["transitairquality", "ml"],
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "title": "Prediction duration p95",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(prediction_duration_seconds_bucket[5m])) by (le))", "legendFormat": "p95" }]
+    },
+    {
+      "title": "Prediction errors",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum(rate(prediction_errors_total[5m]))", "legendFormat": "errors/s" }]
+    }
+  ]
+}

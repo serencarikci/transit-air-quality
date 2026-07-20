@@ -1,0 +1,3 @@
+SYNTHETIC / ANONYMIZED SAMPLE DATA
+These files mirror production schemas for local demos only.
+They are NOT real operational or academic results.

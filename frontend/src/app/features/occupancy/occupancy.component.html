@@ -1,0 +1,61 @@
+<div class="app-page">
+  <div class="app-page__header">
+    <h1>Occupancy</h1>
+  </div>
+
+  @if (loading()) {
+    <app-loading label="Loading occupancy analytics…" />
+  } @else if (!analytics()) {
+    <app-empty-state icon="groups" title="Could not load occupancy data" />
+  } @else {
+    <section class="app-grid">
+      <app-kpi-card
+        label="Fleet Average Occupancy"
+        [value]="(analytics()!.fleetAverageOccupancyRatio * 100).toFixed(0) + '%'"
+        icon="groups"
+      />
+      <app-kpi-card label="Peak Occupancy" [value]="(analytics()!.peakOccupancyRatio * 100).toFixed(0) + '%'" icon="trending_up" />
+      <app-kpi-card
+        label="Over-Capacity Events"
+        [value]="analytics()!.overCapacityEvents"
+        icon="report"
+        [accent]="analytics()!.overCapacityEvents > 0"
+      />
+    </section>
+
+    <section class="app-card-grid">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Top 10 Busiest Vehicles</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <app-bar-chart [data]="chartData()" [horizontal]="true" [height]="320" ariaLabel="Busiest vehicles chart" />
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Occupancy by Vehicle</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <table mat-table [dataSource]="analytics()!.byVehicle" class="mat-elevation-z1">
+            <ng-container matColumnDef="vehicleId">
+              <th mat-header-cell *matHeaderCellDef>Vehicle</th>
+              <td mat-cell *matCellDef="let row"><a [routerLink]="['/fleet', row.vehicleId]">{{ row.vehicleId }}</a></td>
+            </ng-container>
+            <ng-container matColumnDef="avgOccupancyRatio">
+              <th mat-header-cell *matHeaderCellDef>Average Ratio</th>
+              <td mat-cell *matCellDef="let row">{{ (row.avgOccupancyRatio * 100).toFixed(0) }}%</td>
+            </ng-container>
+            <ng-container matColumnDef="maxOccupancyCount">
+              <th mat-header-cell *matHeaderCellDef>Max Passengers</th>
+              <td mat-cell *matCellDef="let row">{{ row.maxOccupancyCount }}</td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+          </table>
+        </mat-card-content>
+      </mat-card>
+    </section>
+  }
+</div>

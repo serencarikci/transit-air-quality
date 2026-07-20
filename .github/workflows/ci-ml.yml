@@ -1,0 +1,33 @@
+name: CI ML
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - "ml/**"
+      - ".github/workflows/ci-ml.yml"
+
+jobs:
+  ml:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ml/pyproject.toml
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Ruff
+        run: ruff check .
+      - name: Mypy
+        run: mypy app
+      - name: Pytest
+        run: pytest --cov=app --cov-fail-under=80

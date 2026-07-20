@@ -1,0 +1,65 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Telemetry events received",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(telemetry_events_received_total[5m]))",
+          "legendFormat": "received/s"
+        }
+      ]
+    },
+    {
+      "title": "Valid vs invalid",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(telemetry_events_valid_total[5m]))",
+          "legendFormat": "valid/s"
+        },
+        {
+          "expr": "sum(rate(telemetry_events_invalid_total[5m]))",
+          "legendFormat": "invalid/s"
+        }
+      ]
+    },
+    {
+      "title": "Import duration",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(dataset_import_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p95"
+        }
+      ]
+    },
+    {
+      "title": "Air quality alerts",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum(air_quality_alerts_total)",
+          "legendFormat": "alerts"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["transitairquality", "overview"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "title": "Platform Overview",
+  "uid": "ts-platform-overview",
+  "version": 1
+}

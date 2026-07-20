@@ -1,0 +1,14 @@
+{
+  "title": "Sensor Health",
+  "uid": "ts-sensor-health",
+  "tags": ["transitairquality", "sensors"],
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "title": "Last seen (unix)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sensor_last_seen_timestamp", "legendFormat": "{{sensor_id}}" }]
+    }
+  ]
+}

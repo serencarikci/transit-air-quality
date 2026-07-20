@@ -1,0 +1,24 @@
+{
+  "title": "Flink Job Health",
+  "uid": "ts-flink-health",
+  "tags": ["transitairquality", "flink"],
+  "schemaVersion": 39,
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "title": "Checkpoint notes",
+      "type": "text",
+      "gridPos": { "h": 4, "w": 24, "x": 0, "y": 0 },
+      "options": {
+        "content": "Flink JobManager metrics are scraped when the job exposes Prometheus reporter. See stream-processing-job README.",
+        "mode": "markdown"
+      }
+    },
+    {
+      "title": "Sensor silence gaps",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 4 },
+      "targets": [{ "expr": "sum(rate(sensor_missing_interval_total[5m]))", "legendFormat": "missing intervals/s" }]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_comment": "SYNTHETIC / ANONYMIZED SAMPLE indoor payload (scd30)",
+  "sensorModel": "scd30",
+  "vehicleId": "27006",
+  "sensorId": "scd30-syn-01",
+  "eventTime": "2022-08-18T15:33:00Z",
+  "measurements": {
+    "co2": 845.0,
+    "temperature": 24.1,
+    "humidity": 47.5
+  }
+}

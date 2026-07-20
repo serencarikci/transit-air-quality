@@ -1,0 +1,84 @@
+<div class="app-page">
+  <div class="app-page__header">
+    <h1>Data Quality</h1>
+  </div>
+
+  @if (loading()) {
+    <app-loading label="Loading data quality summary…" />
+  } @else if (!summary()) {
+    <app-empty-state icon="fact_check" title="Could not load data quality summary" />
+  } @else {
+    <section class="app-card-grid">
+      <mat-card>
+        <mat-card-header><mat-card-title>Quality Status Counts</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <app-bar-chart [data]="statusChartData()" ariaLabel="Quality status chart" />
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header><mat-card-title>Issue Categories</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <app-bar-chart [data]="categoryChartData()" ariaLabel="Issue category chart" />
+        </mat-card-content>
+      </mat-card>
+    </section>
+
+    <mat-card>
+      <mat-card-header><mat-card-title>Problem Sensors</mat-card-title></mat-card-header>
+      <mat-card-content>
+        @if (summary()!.problematicSensors.length === 0) {
+          <app-empty-state icon="sensors" title="No problem sensors found" />
+        } @else {
+          <table mat-table [dataSource]="summary()!.problematicSensors" class="mat-elevation-z1">
+            <ng-container matColumnDef="sensorId"><th mat-header-cell *matHeaderCellDef>Sensor</th><td mat-cell *matCellDef="let row">{{ row.sensorId }}</td></ng-container>
+            <ng-container matColumnDef="vehicleId"><th mat-header-cell *matHeaderCellDef>Vehicle</th><td mat-cell *matCellDef="let row">{{ row.vehicleId ?? '—' }}</td></ng-container>
+            <ng-container matColumnDef="issueCount"><th mat-header-cell *matHeaderCellDef>Issue Count</th><td mat-cell *matCellDef="let row">{{ row.issueCount }}</td></ng-container>
+            <ng-container matColumnDef="dominantIssueCode"><th mat-header-cell *matHeaderCellDef>Top Issue</th><td mat-cell *matCellDef="let row">{{ row.dominantIssueCode }}</td></ng-container>
+            <ng-container matColumnDef="lastIssueAt"><th mat-header-cell *matHeaderCellDef>Last Issue</th><td mat-cell *matCellDef="let row">{{ timezone.format(row.lastIssueAt) }}</td></ng-container>
+            <tr mat-header-row *matHeaderRowDef="sensorColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: sensorColumns"></tr>
+          </table>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header><mat-card-title>Missing Data Gaps</mat-card-title></mat-card-header>
+      <mat-card-content>
+        @if (missingIntervals().length === 0) {
+          <app-empty-state icon="grid_off" title="No missing data gaps" />
+        } @else {
+          <table mat-table [dataSource]="missingIntervals()" class="mat-elevation-z1">
+            <ng-container matColumnDef="vehicleId"><th mat-header-cell *matHeaderCellDef>Vehicle</th><td mat-cell *matCellDef="let row">{{ row.vehicleId }}</td></ng-container>
+            <ng-container matColumnDef="sensorId"><th mat-header-cell *matHeaderCellDef>Sensor</th><td mat-cell *matCellDef="let row">{{ row.sensorId }}</td></ng-container>
+            <ng-container matColumnDef="gapStart"><th mat-header-cell *matHeaderCellDef>Start</th><td mat-cell *matCellDef="let row">{{ timezone.format(row.gapStart) }}</td></ng-container>
+            <ng-container matColumnDef="gapEnd"><th mat-header-cell *matHeaderCellDef>End</th><td mat-cell *matCellDef="let row">{{ timezone.format(row.gapEnd) }}</td></ng-container>
+            <ng-container matColumnDef="gapMinutes"><th mat-header-cell *matHeaderCellDef>Duration (min)</th><td mat-cell *matCellDef="let row">{{ row.gapMinutes }}</td></ng-container>
+            <tr mat-header-row *matHeaderRowDef="missingColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: missingColumns"></tr>
+          </table>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header><mat-card-title>Import Errors (latest import)</mat-card-title></mat-card-header>
+      <mat-card-content>
+        @if (importErrors().length === 0) {
+          <app-empty-state icon="check_circle" title="No error records" />
+        } @else {
+          <table mat-table [dataSource]="importErrors()" class="mat-elevation-z1">
+            <ng-container matColumnDef="rowNumber"><th mat-header-cell *matHeaderCellDef>Row</th><td mat-cell *matCellDef="let row">{{ row.rowNumber }}</td></ng-container>
+            <ng-container matColumnDef="field"><th mat-header-cell *matHeaderCellDef>Field</th><td mat-cell *matCellDef="let row">{{ row.field }}</td></ng-container>
+            <ng-container matColumnDef="rawValue"><th mat-header-cell *matHeaderCellDef>Raw Value</th><td mat-cell *matCellDef="let row">{{ row.rawValue }}</td></ng-container>
+            <ng-container matColumnDef="errorCode"><th mat-header-cell *matHeaderCellDef>Error Code</th><td mat-cell *matCellDef="let row">{{ row.errorCode }}</td></ng-container>
+            <ng-container matColumnDef="message"><th mat-header-cell *matHeaderCellDef>Message</th><td mat-cell *matCellDef="let row">{{ row.message }}</td></ng-container>
+            <tr mat-header-row *matHeaderRowDef="errorColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: errorColumns"></tr>
+          </table>
+        }
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

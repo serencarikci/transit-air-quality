@@ -1,0 +1,104 @@
+<div class="app-page">
+  <div class="app-page__header">
+    <h1>{{ vehicleId() }}</h1>
+    @if (vehicle()) {
+      <mat-chip [highlighted]="vehicle()!.active">{{ vehicle()!.active ? 'Active' : 'Inactive' }}</mat-chip>
+    }
+  </div>
+
+  @if (loading()) {
+    <app-loading label="Loading vehicle details…" />
+  } @else if (!vehicle()) {
+    <app-empty-state icon="directions_bus" title="Vehicle not found" />
+  } @else {
+    <app-time-range-picker (rangeSelected)="onRangeSelected($event)" />
+
+    <mat-tab-group animationDuration="0ms">
+      <mat-tab label="Metadata">
+        <mat-list>
+          <mat-list-item>Vehicle ID: {{ vehicle()!.vehicleId }}</mat-list-item>
+          <mat-list-item>Fleet Code: {{ vehicle()!.fleetCode }}</mat-list-item>
+          <mat-list-item>Passenger Capacity: {{ vehicle()!.passengerCapacity }}</mat-list-item>
+          <mat-list-item>Registered: {{ timezone.format(vehicle()!.registeredAt) }}</mat-list-item>
+          <mat-list-item>Last Measurement: {{ timezone.format(vehicle()!.lastMeasurementAt) }}</mat-list-item>
+          <mat-list-item>Current Risk: {{ vehicle()!.latestRiskLevel ?? '—' }} ({{ vehicle()!.latestRiskScore ?? '—' }})</mat-list-item>
+        </mat-list>
+      </mat-tab>
+
+      <mat-tab label="Sensors">
+        @if (sensors().length === 0) {
+          <app-empty-state icon="sensors" title="No sensors linked to this vehicle" />
+        } @else {
+          <mat-list>
+            @for (sensor of sensors(); track sensor.sensorId) {
+              <mat-list-item>
+                {{ sensor.sensorId }} — {{ sensor.model }} (FW {{ sensor.firmwareVersion }},
+                {{ sensor.mountLocation }})
+              </mat-list-item>
+            }
+          </mat-list>
+        }
+      </mat-tab>
+
+      <mat-tab label="CO2">
+        @if (co2Series().length > 0) {
+          <app-line-chart [series]="co2Series()" yAxisLabel="ppm" ariaLabel="CO2 time series" />
+        } @else {
+          <app-empty-state icon="co2" title="No CO2 data" />
+        }
+      </mat-tab>
+
+      <mat-tab label="PM2.5">
+        @if (pmSeries().length > 0) {
+          <app-line-chart [series]="pmSeries()" yAxisLabel="µg/m³" ariaLabel="PM2.5 time series" />
+        } @else {
+          <app-empty-state icon="blur_on" title="No PM2.5 data" />
+        }
+      </mat-tab>
+
+      <mat-tab label="Occupancy">
+        @if (occupancySeries().length > 0) {
+          <app-line-chart [series]="occupancySeries()" yAxisLabel="ratio" ariaLabel="Occupancy time series" />
+        } @else {
+          <app-empty-state icon="groups" title="No occupancy data" />
+        }
+      </mat-tab>
+
+      <mat-tab label="Risk Timeline">
+        @if (riskTimelineSeries().length > 0 && riskTimelineSeries()[0].points.length > 0) {
+          <app-line-chart [series]="riskTimelineSeries()" yAxisLabel="risk score" ariaLabel="Risk score timeline" [smooth]="false" />
+        } @else {
+          <app-empty-state icon="warning" title="No risk data" />
+        }
+      </mat-tab>
+
+      <mat-tab label="Alerts">
+        @if (alerts().length === 0) {
+          <app-empty-state icon="notifications_off" title="No alerts for this vehicle" />
+        } @else {
+          <mat-list>
+            @for (alert of alerts(); track alert.alertId) {
+              <mat-list-item>
+                <span>[{{ alert.severity }}] {{ alert.title }} — {{ timezone.format(alert.raisedAt) }}</span>
+              </mat-list-item>
+            }
+          </mat-list>
+        }
+      </mat-tab>
+
+      <mat-tab label="Missing Data">
+        @if (heatmapCells().length === 0) {
+          <app-empty-state icon="grid_off" title="No missing data records" />
+        } @else {
+          <app-heatmap-chart
+            [xCategories]="heatmapXCategories()"
+            [yCategories]="heatmapYCategories()"
+            [cells]="heatmapCells()"
+            [maxValue]="120"
+            ariaLabel="Missing data heatmap"
+          />
+        }
+      </mat-tab>
+    </mat-tab-group>
+  }
+</div>
