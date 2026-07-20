@@ -46,16 +46,42 @@ import { AuthService } from '../../core/services/auth.service';
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: calc(100vh - 64px);
+        min-height: calc(100vh - 56px);
         padding: 1rem;
+        font-family: Manrope, sans-serif;
       }
       .login-card {
         max-width: 440px;
+        width: 100%;
+        border-radius: 14px !important;
+        border: 1px solid #e2e8f0;
+        background: #fff !important;
       }
       mat-card-header {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.65rem;
+        margin-bottom: 0.5rem;
+      }
+      mat-card-header mat-icon {
+        color: #fff;
+        background: #2563eb;
+        border-radius: 9px;
+        padding: 0.4rem;
+        box-sizing: content-box;
+      }
+      mat-card-title {
+        font-family: Manrope, sans-serif !important;
+        font-weight: 750 !important;
+        letter-spacing: -0.03em;
+      }
+      mat-card-content p {
+        color: #64748b;
+        line-height: 1.55;
+        font-family: Manrope, sans-serif;
+      }
+      mat-card-actions {
+        padding: 0 1rem 1rem !important;
       }
     `,
   ],

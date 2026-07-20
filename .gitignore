@@ -38,6 +38,8 @@ logs/
 
 # Generated / ML
 **/generated/
+!frontend/src/app/api/generated/
+!frontend/src/app/api/generated/**
 mlruns/
 mlartifacts/
 **/artifacts/

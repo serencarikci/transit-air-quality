@@ -1,7 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
@@ -17,7 +16,7 @@ const SEVERITY_ORDER: Record<Alert['severity'], number> = { CRITICAL: 0, HIGH: 1
 @Component({
   selector: 'app-alerts',
   standalone: true,
-  imports: [RouterLink, MatTableModule, MatButtonModule, MatIconModule, MatChipsModule, LoadingComponent, EmptyStateComponent],
+  imports: [RouterLink, MatTableModule, MatButtonModule, MatIconModule, LoadingComponent, EmptyStateComponent],
   templateUrl: './alerts.component.html',
   styleUrl: './alerts.component.scss',
 })

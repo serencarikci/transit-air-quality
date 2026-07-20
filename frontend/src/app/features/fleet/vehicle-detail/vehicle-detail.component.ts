@@ -59,7 +59,7 @@ export class VehicleDetailComponent {
       {
         name: 'Risk score',
         points: history.map((point) => ({ timestamp: point.windowStart, value: point.airQualityRiskScore })),
-        color: '#c62828',
+        color: '#dc2626',
       },
     ];
   });
@@ -122,7 +122,7 @@ export class VehicleDetailComponent {
           {
             name: 'CO2 (ppm)',
             points: series.points.map((point) => ({ timestamp: point.bucket, value: point.avgValue })),
-            color: '#1a73e8',
+            color: '#2563eb',
           },
         ]),
       );
@@ -134,7 +134,7 @@ export class VehicleDetailComponent {
           {
             name: 'PM2.5 (µg/m³)',
             points: series.points.map((point) => ({ timestamp: point.bucket, value: point.avgValue })),
-            color: '#6a1b9a',
+            color: '#64748b',
           },
         ]),
       );
@@ -146,7 +146,7 @@ export class VehicleDetailComponent {
           {
             name: 'Occupancy ratio',
             points: series.points.map((point) => ({ timestamp: point.bucket, value: point.avgOccupancyRatio })),
-            color: '#ef6c00',
+            color: '#ea580c',
           },
         ]),
       );

@@ -60,25 +60,5 @@ export const routes: Routes = [
     loadComponent: () => import('./features/alerts/alerts.component').then((m) => m.AlertsComponent),
     title: 'Alerts — Transit Air Quality',
   },
-  {
-    path: 'predictions',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/predictions/predictions.component').then((m) => m.PredictionsComponent),
-    title: 'Predictions — Transit Air Quality',
-  },
-  {
-    path: 'imports',
-    canActivate: [authGuard],
-    loadComponent: () => import('./features/imports/imports.component').then((m) => m.ImportsComponent),
-    title: 'Imports — Transit Air Quality',
-  },
-  {
-    path: 'system-health',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/system-health/system-health.component').then((m) => m.SystemHealthComponent),
-    title: 'System Health — Transit Air Quality',
-  },
   { path: '**', redirectTo: 'overview' },
 ];

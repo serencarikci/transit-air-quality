@@ -22,9 +22,6 @@ const NAV_LINKS: readonly NavLink[] = [
   { path: '/occupancy', label: 'Occupancy', icon: 'groups' },
   { path: '/data-quality', label: 'Data Quality', icon: 'fact_check' },
   { path: '/alerts', label: 'Alerts', icon: 'notifications_active' },
-  { path: '/predictions', label: 'Predictions', icon: 'insights' },
-  { path: '/imports', label: 'Imports', icon: 'upload_file' },
-  { path: '/system-health', label: 'System Health', icon: 'monitor_heart' },
 ];
 
 @Component({

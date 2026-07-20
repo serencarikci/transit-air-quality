@@ -60,7 +60,7 @@ export class HeatmapChartComponent {
         calculable: true,
         orient: 'horizontal',
         bottom: 0,
-        inRange: { color: ['#2e7d32', '#f9a825', '#c62828'] },
+        inRange: { color: ['#16a34a', '#ea580c', '#dc2626', '#991b1b'] },
       },
       series: [
         {

@@ -2,6 +2,7 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { catchError, throwError } from 'rxjs';
 import { ProblemDetail } from '../../api/models';
+import { environment } from '../../../environments/environment';
 import { NotificationService } from '../services/notification.service';
 
 function isProblemDetail(body: unknown): body is ProblemDetail {
@@ -20,10 +21,9 @@ function describeError(error: HttpErrorResponse): string {
 }
 
 /**
- * Centralizes RFC 7807 problem-detail handling (see
- * `ProblemDetailsAdvice` in ingestion-service) so components don't each
- * need bespoke error parsing. Surfaces a toast and re-throws so callers can
- * still apply feature-specific fallbacks (e.g. mock data).
+ * Surfaces API failures as toasts, then re-throws so feature services can
+ * still apply mock fallback. When mock fallback is on, connection failures
+ * stay silent — the UI will load demo data instead.
  */
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const notifications = inject(NotificationService);
@@ -31,7 +31,10 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError((error: unknown) => {
       if (error instanceof HttpErrorResponse) {
-        notifications.error(describeError(error));
+        const mockWillHandle = environment.useMockFallback && (error.status === 0 || error.status >= 500);
+        if (!mockWillHandle) {
+          notifications.error(describeError(error));
+        }
       }
       return throwError(() => error);
     }),

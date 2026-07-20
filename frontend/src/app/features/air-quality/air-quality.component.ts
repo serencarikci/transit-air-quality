@@ -9,7 +9,12 @@ import { LoadingComponent } from '../../shared/components/loading/loading.compon
 import { CorrelationAnalytics, FleetAirQualityAnalytics } from '../../api/models';
 import { AirQualityService } from './air-quality.service';
 
-const RISK_COLORS: Record<string, string> = { LOW: '#2e7d32', MODERATE: '#f9a825', HIGH: '#ef6c00', CRITICAL: '#c62828' };
+const RISK_COLORS: Record<string, string> = {
+  LOW: '#16a34a',
+  MODERATE: '#ea580c',
+  HIGH: '#dc2626',
+  CRITICAL: '#991b1b',
+};
 
 @Component({
   selector: 'app-air-quality',

@@ -1,7 +1,17 @@
 .fleet-table {
   width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
-h1 {
-  margin: 0;
+.app-page__header mat-form-field {
+  width: min(100%, 320px);
+}
+
+app-fleet-map {
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }

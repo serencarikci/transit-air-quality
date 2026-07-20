@@ -2,12 +2,53 @@
 
 This project takes transit air-quality and occupancy data, processes it, stores it, and shows it on a dashboard.
 
+## Dashboard preview
+
+Sign in at http://localhost:4200 → **Continue as demo user**. Screenshots below use mock data when analytics-api is offline.
+
+### Overview
+
+`/overview`
+
+![Overview](docs/screenshots/overview.png)
+
+### Fleet
+
+`/fleet` — searchable vehicle table + Leaflet map
+
+![Fleet](docs/screenshots/fleet.png)
+
+### Air Quality
+
+`/air-quality`
+
+![Air Quality](docs/screenshots/air-quality.png)
+
+### Occupancy
+
+`/occupancy`
+
+![Occupancy](docs/screenshots/occupancy.png)
+
+### Data Quality
+
+`/data-quality`
+
+![Data Quality](docs/screenshots/data-quality.png)
+
+### Alerts
+
+`/alerts`
+
+![Alerts](docs/screenshots/alerts.png)
+
 ## What is in the repo
 
 ```
 backend/   # Java services, database, Kafka, and sample data
 ml/        # Python ML service (train and predict)
 frontend/  # Angular dashboard
+docs/      # Screenshots and docs assets
 ```
 
 ## Status
@@ -20,7 +61,7 @@ frontend/  # Angular dashboard
 | stream-processing-job (Flink) | OK |
 | ml service | OK |
 | analytics-api | In progress |
-| frontend | Scaffold ready |
+| frontend | Dashboard MVP ready (mock fallback) |
 | Observability / Keycloak / CI | Configs ready |
 
 ## How data flows
@@ -46,8 +87,8 @@ flowchart LR
 | Streaming | Kafka 4.3.1, Flink 2.2.1 |
 | Database | PostgreSQL 16 + TimescaleDB |
 | ML | Python 3.12, FastAPI, scikit-learn, MLflow |
-| Frontend | Angular |
-| Security | Keycloak realm `transitairquality` |
+| Frontend | Angular 19, Material, ECharts, Leaflet |
+| Security | Keycloak realm `transitairquality` (demo JWT in local UI) |
 | Observability | OTel, Prometheus, Grafana, Loki, Jaeger |
 
 ## Quick start
@@ -59,6 +100,16 @@ make build
 make test
 make up
 ```
+
+### Frontend only (dashboard demo)
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Open http://localhost:4200 → **Sign in** → **Continue as demo user** → Overview.
 
 ### Demo users (Keycloak)
 

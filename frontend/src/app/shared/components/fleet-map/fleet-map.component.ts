@@ -9,10 +9,10 @@ export interface FleetMapMarker {
 }
 
 const RISK_COLOR: Record<string, string> = {
-  LOW: '#2e7d32',
-  MODERATE: '#f9a825',
-  HIGH: '#ef6c00',
-  CRITICAL: '#c62828',
+  LOW: '#16a34a',
+  MODERATE: '#ea580c',
+  HIGH: '#dc2626',
+  CRITICAL: '#991b1b',
 };
 
 // Angular's esbuild builder bundles asset URLs referenced this way, which

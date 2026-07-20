@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatChipsModule } from '@angular/material/chips';
 import { MatListModule } from '@angular/material/list';
 import { BarChartComponent, BarChartDatum } from '../../shared/components/charts/bar-chart/bar-chart.component';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
@@ -16,9 +16,9 @@ import { OverviewService } from './overview.service';
   standalone: true,
   imports: [
     RouterLink,
+    MatButtonModule,
     MatCardModule,
     MatListModule,
-    MatChipsModule,
     KpiCardComponent,
     LoadingComponent,
     EmptyStateComponent,

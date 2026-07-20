@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { BASE_PATH } from '../../api/generated';
 import { OverviewSnapshot } from '../../api/models';
 import { OverviewService } from './overview.service';
 import { environment } from '../../../environments/environment';
@@ -11,7 +12,11 @@ describe('OverviewService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: BASE_PATH, useValue: environment.apiBaseUrl },
+      ],
     });
     service = TestBed.inject(OverviewService);
     httpMock = TestBed.inject(HttpTestingController);

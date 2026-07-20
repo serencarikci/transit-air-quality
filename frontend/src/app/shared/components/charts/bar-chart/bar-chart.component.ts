@@ -49,8 +49,11 @@ export class BarChartComponent {
     const valueAxis: EChartsCoreOption['xAxis'] = { type: 'value' };
 
     return {
-      title: this.title() ? { text: this.title(), textStyle: { fontSize: 13 } } : undefined,
-      tooltip: { trigger: 'item' },
+      title: this.title()
+        ? { text: this.title(), textStyle: { fontSize: 13, fontWeight: 700, color: '#0f172a', fontFamily: 'Manrope, sans-serif' } }
+        : undefined,
+      tooltip: { trigger: 'item', textStyle: { fontFamily: 'Manrope, sans-serif' } },
+      color: ['#16a34a', '#ea580c', '#dc2626', '#991b1b', '#2563eb'],
       grid: { left: this.horizontal() ? 120 : 48, right: 16, top: this.title() ? 40 : 16, bottom: 48 },
       xAxis: this.horizontal() ? valueAxis : categoryAxis,
       yAxis: this.horizontal() ? categoryAxis : valueAxis,
@@ -58,8 +61,10 @@ export class BarChartComponent {
         {
           type: 'bar',
           data: data.map((datum) => ({ value: datum.value, itemStyle: datum.color ? { color: datum.color } : undefined })),
+          itemStyle: { borderRadius: [4, 4, 0, 0] },
         },
       ],
+      textStyle: { fontFamily: 'Manrope, sans-serif' },
     };
   });
 }

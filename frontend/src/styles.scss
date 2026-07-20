@@ -1,21 +1,115 @@
+:root {
+  /* Clear-air dashboard: cool, no amber/yellow */
+  --taq-ink: #0f172a;
+  --taq-text: #1e293b;
+  --taq-muted: #64748b;
+  --taq-line: #e2e8f0;
+  --taq-bg: #f1f5f9;
+  --taq-surface: #ffffff;
+  --taq-nav: #ffffff;
+  --taq-blue: #2563eb;
+  --taq-blue-deep: #1d4ed8;
+  --taq-blue-soft: #eff6ff;
+  --taq-radius: 12px;
+  --taq-font: Manrope, sans-serif;
+
+  /* AQI without yellow */
+  --taq-aqi-good: #16a34a;
+  --taq-aqi-moderate: #ea580c;
+  --taq-aqi-unhealthy: #dc2626;
+  --taq-aqi-critical: #991b1b;
+
+  --mat-sys-primary: #2563eb;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #dbeafe;
+  --mat-sys-on-primary-container: #1e3a8a;
+  --mat-sys-secondary: #475569;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-secondary-container: #e2e8f0;
+  --mat-sys-on-secondary-container: #0f172a;
+  --mat-sys-surface: #f1f5f9;
+  --mat-sys-on-surface: #1e293b;
+  --mat-sys-surface-container: #ffffff;
+  --mat-sys-surface-container-low: #f8fafc;
+  --mat-sys-outline: #e2e8f0;
+  --mat-sys-error: #dc2626;
+  --mat-sys-on-error: #ffffff;
+
+  /* Force Manrope across Material typography tokens */
+  --mat-sys-body-large-font: var(--taq-font);
+  --mat-sys-body-medium-font: var(--taq-font);
+  --mat-sys-body-small-font: var(--taq-font);
+  --mat-sys-label-large-font: var(--taq-font);
+  --mat-sys-label-medium-font: var(--taq-font);
+  --mat-sys-label-small-font: var(--taq-font);
+  --mat-sys-title-large-font: var(--taq-font);
+  --mat-sys-title-medium-font: var(--taq-font);
+  --mat-sys-title-small-font: var(--taq-font);
+  --mat-sys-headline-small-font: var(--taq-font);
+  --mat-sys-headline-medium-font: var(--taq-font);
+  --mat-sys-headline-large-font: var(--taq-font);
+  --mdc-typography-font-family: var(--taq-font);
+  --mat-list-list-item-label-text-font: var(--taq-font);
+  --mat-list-list-item-supporting-text-font: var(--taq-font);
+  --mat-toolbar-title-text-font: var(--taq-font);
+  --mat-button-text-label-text-font: var(--taq-font);
+  --mat-button-filled-label-text-font: var(--taq-font);
+  --mat-button-outlined-label-text-font: var(--taq-font);
+  --mat-button-protected-label-text-font: var(--taq-font);
+}
+
 html,
 body {
   height: 100%;
   margin: 0;
-  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  font-family: var(--taq-font);
+  color: var(--taq-text);
+  background: var(--taq-bg);
+}
+
+button,
+input,
+textarea,
+select,
+.mat-mdc-button-base,
+.mat-mdc-list-item,
+.mat-mdc-card,
+.mat-toolbar,
+.mat-mdc-form-field {
+  font-family: var(--taq-font) !important;
 }
 
 * {
   box-sizing: border-box;
 }
 
+a {
+  color: var(--taq-blue-deep);
+  text-decoration: none;
+  font-weight: 650;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--taq-font);
+  font-size: 1.7rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: var(--taq-ink);
+}
+
 .app-page {
-  padding: 1.5rem;
+  padding: 1.5rem 1.75rem 2rem;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
   max-width: 1400px;
   margin: 0 auto;
+  width: 100%;
 }
 
 .app-page__header {
@@ -29,23 +123,85 @@ body {
 .app-grid {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 
 .app-card-grid {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+table.mat-mdc-table,
+table[mat-table] {
+  width: 100%;
+  background: var(--taq-surface);
+  border-radius: var(--taq-radius);
+  overflow: hidden;
+  border: 1px solid var(--taq-line);
+  font-family: var(--taq-font);
+}
+
+.mat-mdc-row:hover {
+  background: #f8fafc;
+}
+
+.mat-mdc-header-cell {
+  color: var(--taq-muted) !important;
+  font-family: var(--taq-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em;
+  font-size: 0.72rem !important;
+  text-transform: uppercase;
+}
+
+.mat-mdc-card {
+  overflow: hidden;
+  border-radius: var(--taq-radius) !important;
+  border: 1px solid var(--taq-line);
+  background: var(--taq-surface) !important;
+  box-shadow: none !important;
+  font-family: var(--taq-font);
+}
+
+.mat-mdc-card-title {
+  font-family: var(--taq-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+
+.mat-mdc-card-content {
+  overflow-x: auto;
+}
+
+.mat-mdc-button,
+.mat-mdc-outlined-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-raised-button {
+  font-family: var(--taq-font) !important;
+  font-weight: 650 !important;
+}
+
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-unelevated-button.mat-primary,
+.mat-mdc-flat-button.mat-primary {
+  --mdc-filled-button-container-color: var(--taq-blue);
+  --mdc-filled-button-label-text-color: #fff;
 }
 
 .app-snackbar-error {
-  --mdc-snackbar-container-color: #b3261e;
+  --mdc-snackbar-container-color: var(--taq-aqi-unhealthy);
   --mdc-snackbar-supporting-text-color: #fff;
 }
 
 .app-snackbar-success {
-  --mdc-snackbar-container-color: #2e7d32;
+  --mdc-snackbar-container-color: var(--taq-aqi-good);
   --mdc-snackbar-supporting-text-color: #fff;
+}
+
+.app-fleet-map__marker {
+  background: transparent !important;
+  border: none !important;
 }
 
 .app-fleet-map__marker span {
@@ -54,7 +210,48 @@ body {
   height: 14px;
   border-radius: 50%;
   border: 2px solid #fff;
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.2);
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-family: var(--taq-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.status-chip--active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-chip--inactive {
+  background: #f1f5f9;
+  color: var(--taq-muted);
+}
+
+.status-chip--risk-low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-chip--risk-moderate {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.status-chip--risk-high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.status-chip--risk-critical {
+  background: #fecaca;
+  color: #7f1d1d;
 }
 
 .visually-hidden {
@@ -64,4 +261,10 @@ body {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .app-page {
+    padding: 1rem;
+  }
 }

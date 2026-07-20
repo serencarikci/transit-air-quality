@@ -1,33 +1,108 @@
 .app-shell {
   height: 100vh;
+  background: var(--taq-bg);
+  font-family: var(--taq-font);
 }
 
 .app-shell__sidenav {
-  width: 240px;
-  display: flex;
-  flex-direction: column;
+  width: 248px;
+  background: var(--taq-nav) !important;
+  border-right: 1px solid var(--taq-line) !important;
+  color: var(--taq-text);
+  font-family: var(--taq-font) !important;
+  --mat-list-list-item-label-text-font: var(--taq-font);
+  --mat-list-list-item-supporting-text-font: var(--taq-font);
+  --mdc-list-list-item-label-text-font: var(--taq-font);
 }
 
 .app-shell__brand {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 1rem;
-  font-weight: 600;
-  font-size: 1.1rem;
+  gap: 0.75rem;
+  padding: 1.25rem 1.15rem 1.15rem;
+  font-family: var(--taq-font);
+  font-weight: 750;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+  color: var(--taq-ink);
+  border-bottom: 1px solid var(--taq-line);
+}
+
+.app-shell__brand mat-icon {
+  color: #fff;
+  background: var(--taq-blue);
+  border-radius: 9px;
+  padding: 0.4rem;
+  box-sizing: content-box;
+  font-size: 1.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.app-shell__sidenav .mat-mdc-nav-list {
+  padding: 0.75rem 0.55rem !important;
+  font-family: var(--taq-font) !important;
+}
+
+.app-shell__sidenav .mat-mdc-list-item,
+.app-shell__sidenav .mat-mdc-list-item .mdc-list-item__primary-text,
+.app-shell__sidenav .mat-mdc-list-item .mat-mdc-list-item-title,
+.app-shell__sidenav [matListItemTitle] {
+  font-family: var(--taq-font) !important;
+}
+
+.app-shell__sidenav .mat-mdc-list-item {
+  color: var(--taq-muted) !important;
+  border-radius: 10px !important;
+  margin: 0.12rem 0;
+  height: 44px !important;
+  font-weight: 600 !important;
+}
+
+.app-shell__sidenav .mat-mdc-list-item .mat-icon {
+  color: var(--taq-muted);
+  margin-right: 0.15rem;
+}
+
+.app-shell__sidenav .mat-mdc-list-item:hover {
+  background: #f8fafc !important;
+  color: var(--taq-ink) !important;
+}
+
+.app-shell__sidenav .mat-mdc-list-item:hover .mat-icon {
+  color: var(--taq-blue);
 }
 
 .app-shell__nav-link--active {
-  background: rgba(0, 0, 0, 0.06);
-  font-weight: 600;
+  background: var(--taq-blue-soft) !important;
+  color: var(--taq-blue-deep) !important;
+  font-weight: 750 !important;
+}
+
+.app-shell__nav-link--active .mat-icon {
+  color: var(--taq-blue) !important;
 }
 
 .app-shell__toolbar {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
   position: sticky;
   top: 0;
   z-index: 10;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--taq-text) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--taq-line);
+  box-shadow: none !important;
+  font-family: var(--taq-font);
+}
+
+.app-shell__toolbar .mat-icon,
+.app-shell__toolbar .mat-mdc-button,
+.app-shell__toolbar a {
+  color: var(--taq-ink) !important;
 }
 
 .app-shell__toolbar-spacer {
@@ -35,16 +110,22 @@
 }
 
 .app-shell__tz-label {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 750;
   min-width: 2.5rem;
+  color: var(--taq-blue);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .app-shell__user {
   font-size: 0.85rem;
-  opacity: 0.9;
+  font-weight: 600;
+  color: var(--taq-muted);
+  margin-right: 0.25rem;
 }
 
 .app-shell__main {
-  min-height: calc(100vh - 64px);
-  background: #fafafa;
+  min-height: calc(100vh - 56px);
+  background: var(--taq-bg);
 }
