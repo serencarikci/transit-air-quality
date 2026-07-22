@@ -34,7 +34,7 @@
     <resilience4j.version>1.7.1</resilience4j.version>
     <junit.version>5.9.3</junit.version>
     <assertj.version>3.24.2</assertj.version>
-    <commons-csv.version>1.10.0</commons-csv.version>
+    <commons-csv.version>1.14.1</commons-csv.version>
   </properties>
 
   <dependencyManagement>
