@@ -30,7 +30,7 @@
     <flink.kafka.connector.version>1.15.4</flink.kafka.connector.version>
     <mapstruct.version>1.5.5.Final</mapstruct.version>
     <archunit.version>1.2.1</archunit.version>
-    <springdoc.version>1.7.0</springdoc.version>
+    <springdoc.version>1.8.0</springdoc.version>
     <resilience4j.version>1.7.1</resilience4j.version>
     <junit.version>5.9.3</junit.version>
     <assertj.version>3.24.2</assertj.version>
