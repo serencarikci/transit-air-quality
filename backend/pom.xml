@@ -24,7 +24,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
-    <spring-boot.version>2.7.18</spring-boot.version>
+    <spring-boot.version>4.1.0</spring-boot.version>
     <kafka.version>3.6.2</kafka.version>
     <flink.version>1.15.4</flink.version>
     <flink.kafka.connector.version>1.15.4</flink.kafka.connector.version>
