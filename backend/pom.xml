@@ -26,7 +26,7 @@
     <maven.compiler.target>1.8</maven.compiler.target>
     <spring-boot.version>2.7.18</spring-boot.version>
     <kafka.version>3.6.2</kafka.version>
-    <flink.version>1.15.4</flink.version>
+    <flink.version>2.3.0</flink.version>
     <flink.kafka.connector.version>1.15.4</flink.kafka.connector.version>
     <mapstruct.version>1.5.5.Final</mapstruct.version>
     <archunit.version>1.2.1</archunit.version>
